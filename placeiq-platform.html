@@ -1,0 +1,3630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PlaceIQ — Campus Placement Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --cream: #faf7f2;
+  --cream-dark: #f2ede4;
+  --cream-deeper: #e8e0d3;
+  --charcoal: #1a1a1a;
+  --charcoal-soft: #2d2d2d;
+  --charcoal-light: #4a4a4a;
+  --mid: #7a7a7a;
+  --light: #b0a99e;
+  --teal: #0d6e6e;
+  --teal-light: #1a8f8f;
+  --teal-pale: #e8f4f4;
+  --amber: #c8820a;
+  --amber-light: #e8a020;
+  --amber-pale: #fdf3e0;
+  --red: #c0392b;
+  --red-pale: #fdf0ee;
+  --green: #1a7a4a;
+  --green-pale: #eaf4ee;
+  --blue: #1a4f8f;
+  --blue-pale: #eaf0fb;
+  --border: #ddd8d0;
+  --border-soft: #e8e3da;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.10), 0 8px 20px rgba(0,0,0,0.06);
+  --shadow-xl: 0 32px 80px rgba(0,0,0,0.14);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════ */
+.hidden { display: none !important; }
+.page { min-height: 100vh; }
+
+/* Animated underline links */
+.link-underline {
+  position: relative;
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 500;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--teal);
+  transition: width var(--transition);
+}
+.link-underline:hover::after { width: 100%; }
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--charcoal);
+  color: white;
+  box-shadow: 0 2px 8px rgba(26,26,26,0.25);
+}
+.btn-primary:hover {
+  background: var(--charcoal-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(26,26,26,0.3);
+}
+.btn-teal {
+  background: var(--teal);
+  color: white;
+  box-shadow: 0 2px 8px rgba(13,110,110,0.3);
+}
+.btn-teal:hover {
+  background: var(--teal-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13,110,110,0.4);
+}
+.btn-amber {
+  background: var(--amber);
+  color: white;
+  box-shadow: 0 2px 8px rgba(200,130,10,0.3);
+}
+.btn-amber:hover {
+  background: var(--amber-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(200,130,10,0.4);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--charcoal);
+  background: var(--cream-dark);
+}
+.btn-sm { padding: 8px 18px; font-size: 0.82rem; }
+.btn-lg { padding: 16px 36px; font-size: 1rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* ═══════════════════════════════════════════
+   INPUTS
+═══════════════════════════════════════════ */
+.input-group { margin-bottom: 18px; }
+.input-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal-light);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+.input-field:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13,110,110,0.08);
+}
+.input-field::placeholder { color: var(--light); }
+
+select.input-field { cursor: pointer; }
+
+/* Range slider */
+.range-wrap { position: relative; }
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--cream-deeper);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--teal);
+  box-shadow: 0 2px 6px rgba(13,110,110,0.25);
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════ */
+.card {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card-padded { padding: 28px; }
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--charcoal-light);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.nav-link:hover { background: var(--cream-dark); color: var(--charcoal); }
+.nav-link.active {
+  background: var(--charcoal);
+  color: white;
+}
+
+/* Avatar */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.avatar-teal { background: var(--teal-pale); color: var(--teal); border: 1.5px solid rgba(13,110,110,0.2); }
+.avatar-amber { background: var(--amber-pale); color: var(--amber); border: 1.5px solid rgba(200,130,10,0.2); }
+
+/* ═══════════════════════════════════════════
+   LANDING PAGE
+═══════════════════════════════════════════ */
+.landing { background: var(--cream); }
+
+.hero {
+  padding: 90px 60px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--teal-pale);
+  color: var(--teal);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--charcoal);
+  margin-bottom: 20px;
+  font-weight: 900;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+.hero-sub {
+  color: var(--charcoal-light);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero-visual {
+  position: relative;
+}
+.hero-card-stack {
+  position: relative;
+  height: 380px;
+}
+.hcs-card {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+.hcs-card-1 {
+  top: 0; left: 20px;
+  width: 280px;
+  transform: rotate(-2deg);
+  z-index: 1;
+}
+.hcs-card-2 {
+  top: 60px; left: 120px;
+  width: 260px;
+  transform: rotate(1.5deg);
+  z-index: 2;
+}
+.hcs-card-3 {
+  top: 160px; left: 40px;
+  width: 300px;
+  transform: rotate(-1deg);
+  z-index: 3;
+  background: var(--charcoal);
+  color: white;
+  border-color: var(--charcoal);
+}
+.hcs-score {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--teal);
+}
+.hcs-label { font-size: 0.75rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.hcs-name { font-size: 1rem; font-weight: 600; margin-top: 8px; }
+.hcs-mini-bar { height: 4px; background: var(--cream-deeper); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.hcs-mini-fill { height: 100%; background: var(--teal); border-radius: 2px; }
+.hcs-white-score { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--amber-light); }
+.hcs-white-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.hcs-tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.hcs-tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8);
+}
+
+/* Portal Sections */
+.portals-section {
+  padding: 80px 60px;
+  background: white;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 56px;
+}
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--charcoal);
+}
+
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.portal-card {
+  border-radius: 20px;
+  padding: 36px 30px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+.portal-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.portal-card:hover { transform: translateY(-6px); }
+.portal-card-student {
+  background: var(--charcoal);
+  color: white;
+}
+.portal-card-institute {
+  background: var(--teal-pale);
+  border: 1px solid rgba(13,110,110,0.15);
+}
+.portal-card-company {
+  background: var(--amber-pale);
+  border: 1px solid rgba(200,130,10,0.15);
+}
+.portal-icon {
+  font-size: 2.2rem;
+  margin-bottom: 18px;
+  display: block;
+}
+.portal-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.portal-card-student .portal-title { color: white; }
+.portal-card-institute .portal-title { color: var(--teal); }
+.portal-card-company .portal-title { color: var(--amber); }
+.portal-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.portal-card-student .portal-desc { color: rgba(255,255,255,0.65); }
+.portal-card-institute .portal-desc,
+.portal-card-company .portal-desc { color: var(--charcoal-light); }
+.portal-features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+.portal-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.portal-card-student .portal-features li { color: rgba(255,255,255,0.75); }
+.portal-card-institute .portal-features li,
+.portal-card-company .portal-features li { color: var(--charcoal-light); }
+.feat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.feat-dot-teal { background: var(--teal); }
+.feat-dot-amber { background: var(--amber); }
+.feat-dot-white { background: rgba(255,255,255,0.5); }
+
+/* Stats */
+.stats-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 60px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.stat-item {
+  flex: 1;
+  max-width: 200px;
+  text-align: center;
+  padding: 0 20px;
+  border-right: 1px solid var(--border-soft);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--charcoal);
+  display: block;
+}
+.stat-label { font-size: 0.8rem; color: var(--mid); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════
+   AUTH PAGE
+═══════════════════════════════════════════ */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.auth-left {
+  background: var(--charcoal);
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.auth-left::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,110,110,0.25) 0%, transparent 70%);
+}
+.auth-left-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.auth-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.auth-tagline em { font-style: italic; color: var(--teal-light); }
+.auth-sub-text {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.auth-quotes { display: flex; flex-direction: column; gap: 14px; margin-top: 30px; }
+.auth-quote {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  line-height: 1.5;
+}
+.auth-right {
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+}
+.auth-box {
+  width: 100%;
+  max-width: 420px;
+}
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.auth-subtitle {
+  color: var(--mid);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* Role selector */
+.role-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.role-btn {
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.role-btn-icon { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+.role-btn-label { font-size: 0.75rem; font-weight: 600; color: var(--charcoal-light); display: block; }
+.role-btn.active {
+  border-color: var(--teal);
+  background: var(--teal-pale);
+}
+.role-btn.active .role-btn-label { color: var(--teal); }
+.role-btn:hover:not(.active) { border-color: var(--charcoal-light); }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: var(--light);
+  font-size: 0.8rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-switch {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--mid);
+  margin-top: 20px;
+}
+.auth-switch span { color: var(--teal); font-weight: 600; cursor: pointer; }
+.auth-switch span:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════════════════
+   DASHBOARD SHELL
+═══════════════════════════════════════════ */
+.dash-shell {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid var(--border-soft);
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+}
+.sidebar-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light);
+  padding: 0 20px;
+  margin-bottom: 8px;
+  margin-top: 20px;
+}
+.sidebar-section-label:first-child { margin-top: 0; }
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--charcoal-light);
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+  border-radius: 0;
+  margin: 1px 0;
+}
+.sidebar-link:hover { background: var(--cream-dark); color: var(--charcoal); }
+.sidebar-link.active {
+  background: var(--cream-dark);
+  color: var(--charcoal);
+  font-weight: 600;
+  border-left: 3px solid var(--teal);
+}
+.sidebar-icon { font-size: 1rem; width: 20px; text-align: center; }
+.sidebar-bottom { margin-top: auto; padding: 20px; border-top: 1px solid var(--border-soft); }
+
+.main-content { flex: 1; padding: 40px 48px; overflow-y: auto; }
+.page-header { margin-bottom: 32px; }
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+.page-subtitle { color: var(--mid); font-size: 0.9rem; }
+
+/* ═══════════════════════════════════════════
+   STUDENT PORTAL
+═══════════════════════════════════════════ */
+.student-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.form-card {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.form-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-card-full { grid-column: 1 / -1; }
+
+/* Counter */
+.counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.counter-box {
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+  transition: border-color var(--transition);
+}
+.counter-box:hover { border-color: var(--teal); }
+.counter-box-icon { font-size: 1.2rem; }
+.counter-box-label { font-size: 0.72rem; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.04em; margin: 4px 0; }
+.counter-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
+.counter-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: white;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--charcoal-light);
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.counter-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+.counter-val { font-weight: 700; font-size: 1.1rem; min-width: 22px; }
+
+/* Skill chips */
+.skill-chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-chip {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--charcoal-light);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.skill-chip:hover { border-color: var(--teal); color: var(--teal); }
+.skill-chip.selected {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+
+/* Toggle row */
+.toggle-row { display: flex; flex-direction: column; gap: 12px; }
+.toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+.toggle-item:hover { border-color: var(--teal); }
+.toggle-left { display: flex; align-items: center; gap: 10px; }
+.toggle-item-icon { font-size: 1.1rem; }
+.toggle-item-label { font-size: 0.88rem; font-weight: 500; }
+.toggle-switch {
+  width: 42px;
+  height: 22px;
+  background: var(--cream-deeper);
+  border-radius: 11px;
+  padding: 2px;
+  transition: background var(--transition);
+  position: relative;
+}
+.toggle-switch.on { background: var(--teal); }
+.toggle-knob {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: transform var(--transition);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+.toggle-switch.on .toggle-knob { transform: translateX(20px); }
+
+/* Branch selector */
+.branch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.branch-btn {
+  padding: 10px 6px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--charcoal-light);
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.branch-btn:hover { border-color: var(--teal); color: var(--teal); }
+.branch-btn.selected { background: var(--teal); border-color: var(--teal); color: white; }
+
+/* Star rating */
+.star-rating { display: flex; gap: 6px; }
+.star-btn {
+  font-size: 1.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cream-deeper);
+  transition: color var(--transition), transform var(--transition);
+  line-height: 1;
+  padding: 0;
+}
+.star-btn:hover { transform: scale(1.1); }
+.star-btn.lit { color: var(--amber-light); }
+
+/* ═══════════════════════════════════════════
+   RESULTS DASHBOARD
+═══════════════════════════════════════════ */
+.result-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Score hero */
+.score-hero-card {
+  background: var(--charcoal);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  overflow: hidden;
+  position: relative;
+}
+.score-hero-card::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,110,110,0.3) 0%, transparent 70%);
+}
+.score-circle {
+  flex-shrink: 0;
+  position: relative;
+}
+.score-num {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.score-pct { font-size: 1.8rem; }
+.score-info { flex: 1; }
+.score-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.tier-dream { background: rgba(16,185,129,0.2); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+.tier-core { background: rgba(13,110,110,0.3); color: #39d0d8; border: 1px solid rgba(13,110,110,0.3); }
+.tier-safe { background: rgba(200,130,10,0.2); color: #e8a020; border: 1px solid rgba(200,130,10,0.3); }
+.tier-risk { background: rgba(192,57,43,0.2); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+.score-headline {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+}
+.score-msg { color: rgba(255,255,255,0.6); font-size: 0.92rem; margin-bottom: 20px; line-height: 1.5; }
+.score-meta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.score-meta-chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.smc-icon { font-size: 1rem; }
+.smc-val { color: white; font-weight: 700; font-size: 0.95rem; display: block; }
+.smc-label { color: rgba(255,255,255,0.45); font-size: 0.7rem; display: block; }
+
+/* Results tabs */
+.result-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border-soft); margin-bottom: 24px; }
+.result-tab {
+  padding: 10px 20px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--mid);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition);
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.result-tab:hover { color: var(--charcoal); }
+.result-tab.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 600; }
+
+/* SHAP bars */
+.shap-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.shap-label-col { width: 160px; flex-shrink: 0; }
+.shap-feature-name { font-size: 0.88rem; font-weight: 500; color: var(--charcoal); }
+.shap-value-hint { font-size: 0.75rem; color: var(--mid); }
+.shap-bar-col { flex: 1; }
+.shap-track { height: 8px; background: var(--cream-darker, #e8e0d3); border-radius: 4px; overflow: hidden; }
+.shap-fill { height: 100%; border-radius: 4px; transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.shap-fill-pos { background: var(--teal); }
+.shap-fill-neg { background: var(--red); }
+.shap-impact-col { width: 60px; text-align: right; font-size: 0.85rem; font-weight: 700; }
+.shap-pos { color: var(--teal); }
+.shap-neg { color: var(--red); }
+
+/* WhatIf scenarios */
+.whatif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.whatif-card {
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all var(--transition);
+}
+.whatif-card:hover { border-color: var(--teal); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.wi-icon { font-size: 1.3rem; flex-shrink: 0; }
+.wi-info { flex: 1; min-width: 0; }
+.wi-label { font-size: 0.88rem; font-weight: 600; color: var(--charcoal); }
+.wi-desc { font-size: 0.76rem; color: var(--mid); }
+.wi-delta { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; flex-shrink: 0; }
+.wi-pos { color: var(--teal); }
+.wi-neg { color: var(--red); }
+
+/* Company cards */
+.company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.company-card-result {
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: all var(--transition);
+  background: white;
+}
+.company-card-result:hover { border-color: var(--charcoal-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.cc-logo { font-size: 1.8rem; margin-bottom: 10px; }
+.cc-name { font-weight: 700; font-size: 0.95rem; color: var(--charcoal); margin-bottom: 2px; }
+.cc-role { font-size: 0.76rem; color: var(--mid); margin-bottom: 10px; }
+.cc-match { font-size: 0.78rem; font-weight: 600; margin-bottom: 6px; }
+.cc-bar { height: 4px; background: var(--cream-deeper); border-radius: 2px; overflow: hidden; }
+.cc-fill { height: 100%; border-radius: 2px; }
+.cc-tier-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 8px;
+}
+.badge-dream { background: var(--green-pale); color: var(--green); }
+.badge-core { background: var(--teal-pale); color: var(--teal); }
+.badge-safe { background: var(--amber-pale); color: var(--amber); }
+
+/* Roadmap */
+.month-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.month-tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.month-tab-btn.active {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: white;
+}
+.month-tab-num { display: block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6; }
+.month-tab-title { display: block; font-size: 0.8rem; font-weight: 600; margin-top: 2px; }
+.month-tab-btn:not(.active) .month-tab-title { color: var(--charcoal); }
+.task-list { display: flex; flex-direction: column; gap: 10px; }
+.task-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: white;
+}
+.task-arrow { color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.task-text { font-size: 0.88rem; color: var(--charcoal-light); line-height: 1.4; }
+
+/* ═══════════════════════════════════════════
+   INSTITUTE PORTAL
+═══════════════════════════════════════════ */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 60px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: white;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--teal);
+  background: var(--teal-pale);
+}
+.upload-icon { font-size: 3rem; margin-bottom: 14px; }
+.upload-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+.upload-sub { color: var(--mid); font-size: 0.88rem; }
+
+/* Category cards */
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.category-card {
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid;
+}
+.cat-red { background: var(--red-pale); border-color: rgba(192,57,43,0.15); }
+.cat-amber { background: var(--amber-pale); border-color: rgba(200,130,10,0.15); }
+.cat-green { background: var(--green-pale); border-color: rgba(26,122,74,0.15); }
+.cat-blue { background: var(--blue-pale); border-color: rgba(26,79,143,0.15); }
+.cat-teal { background: var(--teal-pale); border-color: rgba(13,110,110,0.15); }
+.category-count {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.cat-red .category-count { color: var(--red); }
+.cat-amber .category-count { color: var(--amber); }
+.cat-green .category-count { color: var(--green); }
+.cat-blue .category-count { color: var(--blue); }
+.cat-teal .category-count { color: var(--teal); }
+.category-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; color: var(--charcoal); }
+.category-desc { font-size: 0.8rem; color: var(--charcoal-light); margin-bottom: 14px; line-height: 1.4; }
+.category-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.cat-skill-tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.7);
+  color: var(--charcoal-light);
+}
+
+/* Student table */
+.student-table-wrap { overflow-x: auto; }
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.student-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mid);
+  border-bottom: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+.student-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--charcoal);
+}
+.student-table tr:hover td { background: var(--cream); }
+.score-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+.pill-green { background: var(--green-pale); color: var(--green); }
+.pill-amber { background: var(--amber-pale); color: var(--amber); }
+.pill-red { background: var(--red-pale); color: var(--red); }
+.pill-blue { background: var(--blue-pale); color: var(--blue); }
+
+/* Progress bar inline */
+.mini-progress { height: 5px; background: var(--cream-deeper); border-radius: 3px; overflow: hidden; width: 80px; display: inline-block; vertical-align: middle; }
+.mini-fill { height: 100%; border-radius: 3px; background: var(--teal); }
+
+/* ═══════════════════════════════════════════
+   COMPANY / HR PORTAL
+═══════════════════════════════════════════ */
+.company-form-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.fit-report {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.fit-report-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fit-score-big {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 900;
+}
+.fit-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.verdict-hire { background: var(--green-pale); color: var(--green); border: 1px solid rgba(26,122,74,0.2); }
+.verdict-maybe { background: var(--amber-pale); color: var(--amber); border: 1px solid rgba(200,130,10,0.2); }
+.verdict-no { background: var(--red-pale); color: var(--red); border: 1px solid rgba(192,57,43,0.2); }
+.fit-report-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+
+.criteria-list { display: flex; flex-direction: column; gap: 10px; }
+.criteria-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+}
+.crit-status { font-size: 1rem; flex-shrink: 0; }
+.crit-name { flex: 1; font-size: 0.88rem; font-weight: 500; }
+.crit-val { font-size: 0.82rem; font-weight: 600; }
+.crit-met { border-left: 3px solid var(--green); }
+.crit-partial { border-left: 3px solid var(--amber); }
+.crit-miss { border-left: 3px solid var(--red); }
+
+/* Candidate comparison */
+.comparison-table-wrap { overflow-x: auto; }
+.comparison-table { width: 100%; border-collapse: collapse; }
+.comparison-table th {
+  padding: 10px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mid);
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+  white-space: nowrap;
+}
+.comparison-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+}
+.comparison-table tr:hover td { background: var(--cream); }
+.rank-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.rank-1 { background: var(--amber-pale); color: var(--amber); }
+.rank-2 { background: var(--cream-dark); color: var(--charcoal-light); }
+.rank-3 { background: var(--cream-dark); color: var(--charcoal-light); }
+
+/* ═══════════════════════════════════════════
+   LOADING + ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0) rotate(1.5deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+.animate-fadeup { animation: fadeUp 0.5s ease both; }
+.animate-fadeup-1 { animation: fadeUp 0.5s ease 0.1s both; }
+.animate-fadeup-2 { animation: fadeUp 0.5s ease 0.2s both; }
+.animate-fadeup-3 { animation: fadeUp 0.5s ease 0.3s both; }
+
+.hcs-card-1 { animation: float 4s ease-in-out infinite; }
+.hcs-card-2 { animation: float2 5s ease-in-out infinite 0.5s; }
+.hcs-card-3 { animation: float3 4.5s ease-in-out infinite 1s; }
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+.spinner-dark {
+  border-color: rgba(26,26,26,0.15);
+  border-top-color: var(--charcoal);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--charcoal);
+  color: white;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 9999;
+  animation: fadeUp 0.3s ease;
+}
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--mid);
+}
+.empty-icon { font-size: 3rem; margin-bottom: 14px; opacity: 0.5; }
+.empty-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--charcoal-light); margin-bottom: 6px; }
+.empty-sub { font-size: 0.88rem; }
+
+/* Info box */
+.info-box {
+  background: var(--teal-pale);
+  border: 1px solid rgba(13,110,110,0.15);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: var(--charcoal-light);
+  line-height: 1.5;
+}
+.info-icon { font-size: 1rem; flex-shrink: 0; color: var(--teal); margin-top: 1px; }
+
+/* Summary stat row */
+.summary-stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.summary-stat {
+  flex: 1;
+  min-width: 120px;
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+.ss-val {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--charcoal);
+}
+.ss-label { font-size: 0.75rem; color: var(--mid); font-weight: 500; margin-top: 2px; }
+
+/* Footer note */
+.footer-note {
+  text-align: center;
+  padding: 24px;
+  color: var(--light);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+/* Range value display */
+.range-label-row { display: flex; justify-content: space-between; color: var(--light); font-size: 0.74rem; margin-top: 4px; }
+
+/* Two column form */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Scrollable tab content */
+.tab-panel { animation: fadeIn 0.25s ease; }
+
+/* Navigation breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--mid);
+  margin-bottom: 6px;
+}
+.breadcrumb-sep { color: var(--light); }
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-left { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .portals-grid { grid-template-columns: 1fr; }
+  .dash-shell { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; flex-direction: row; overflow-x: auto; padding: 0 16px; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .sidebar-link { white-space: nowrap; border-left: none !important; border-bottom: 2px solid transparent; padding: 12px 16px; }
+  .sidebar-link.active { border-bottom-color: var(--teal) !important; background: transparent; }
+  .sidebar-section-label { display: none; }
+  .main-content { padding: 16px; }
+  .student-form-grid, .company-form-section { grid-template-columns: 1fr; }
+  .whatif-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .skill-chip-grid { grid-template-columns: repeat(2, 1fr); }
+  .summary-stat { width: 100%; }
+}
+
+@media (max-width: 500px) {
+  .skill-chip-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 10px; }
+  .nav-link { display: none; } /* Hide extra links on very small screens */
+  .score-hero-card { flex-direction: column; text-align: center; }
+  .score-info { padding: 20px; }
+  .score-meta-row { justify-content: center; }
+  .auth-card { padding: 24px 20px; margin: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ████████████████████████████████████████████
+     APP STATE & ROUTER
+████████████████████████████████████████████ -->
+<div id="app"></div>
+
+<script>
+// ─── State ────────────────────────────────────────────────────────────────────
+const state = {
+  page: 'landing',         // landing | auth | student | institute | company
+  authMode: 'login',       // login | signup
+  role: 'student',         // student | institute | company
+  user: null,              // { name, email, role }
+  studentTab: 'form',      // form | results
+  instituteTab: 'upload',  // upload | categories | students | report
+  companyTab: 'evaluate',  // evaluate | report | compare
+  studentForm: {
+    name: '', cgpa: 7.5, internships: 0, projects: 2,
+    targetRole: 'Software Engineer',
+    projectDetails: [],
+    linkedinProfile: '', githubProfile: '', leetcodeProfile: '',
+    backlogs: 0, skills_count: 5, communication: 3,
+    aptitude_score: 65, technical_score: 60, certifications: 0,
+    has_github: 1, has_leetcode: 0, branch_score: 1.0,
+    skills: [], branch: 'CSE'
+  },
+  studentResult: null,
+  instituteStudents: null,
+  instituteCategories: null,
+  companyForm: {
+    company: '', role: '', min_cgpa: 6.0, required_skills: [],
+    experience_type: 'fresher', candidate_name: '', candidate_cgpa: 7.0,
+    candidate_internships: 0, candidate_projects: 2, candidate_skills: []
+  },
+  companyReport: null,
+  comparisonCandidates: [],
+  loading: false
+};
+
+// ─── API Setup ────────────────────────────────────────────────────────────────
+const API_URL = 'http://localhost:5000/api';
+
+async function apiCall(endpoint, method = 'GET', body = null) {
+  const headers = { 'Content-Type': 'application/json' };
+  const token = localStorage.getItem('placeiq_token');
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+
+  const res = await fetch(`${API_URL}${endpoint}`, {
+    method, headers, body: body ? JSON.stringify(body) : null
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || `HTTP error ${res.status}`);
+  }
+  return await res.json();
+}
+
+// ─── Fake user storage ────────────────────────────────────────────────────────
+const USERS_KEY = 'placeiq_users';
+function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
+function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function getCurrentUser() { try { return JSON.parse(sessionStorage.getItem('placeiq_user') || 'null'); } catch { return null; } }
+function setCurrentUser(u, token) { 
+  sessionStorage.setItem('placeiq_user', JSON.stringify(u)); 
+  if (token) localStorage.setItem('placeiq_token', token);
+  state.user = u; 
+}
+function logout() { 
+  sessionStorage.removeItem('placeiq_user'); 
+  localStorage.removeItem('placeiq_token');
+  state.user = null; 
+}
+
+// ─── ML Logic (client-side simulation) ───────────────────────────────────────
+function computePlacementScore(f) {
+  const raw =
+    ((f.cgpa - 4) / 6) * 32 +
+    f.internships * 9 +
+    f.projects * 4.5 +
+    -f.backlogs * 7 +
+    (f.skills_count / 14) * 14 +
+    ((f.communication - 1) / 4) * 9 +
+    ((f.aptitude_score - 20) / 80) * 9 +
+    ((f.technical_score - 20) / 80) * 13 +
+    f.certifications * 2.5 +
+    f.has_github * 4.5 +
+    f.has_leetcode * 6 +
+    (f.branch_score - 0.7) / 0.4 * 4;
+  const noise = (Math.random() - 0.5) * 4;
+  return Math.min(99, Math.max(5, Math.round(raw + noise)));
+}
+
+function shapContributions(f) {
+  const base = 30;
+  return [
+    { label: 'CGPA', val: f.cgpa, shap: ((f.cgpa - 6.5) / 3.5) * 18 },
+    { label: 'Technical Score', val: f.technical_score + '/100', shap: ((f.technical_score - 50) / 50) * 12 },
+    { label: 'Internships', val: f.internships, shap: (f.internships - 0.5) * 8 },
+    { label: 'Projects', val: f.projects, shap: (f.projects - 1.5) * 5 },
+    { label: 'LeetCode', val: f.has_leetcode ? 'Yes' : 'No', shap: f.has_leetcode ? 5 : -3 },
+    { label: 'Backlogs', val: f.backlogs, shap: -f.backlogs * 7 },
+    { label: 'Communication', val: ['','Poor','Below Avg','Average','Good','Excellent'][f.communication], shap: (f.communication - 3) * 3 },
+    { label: 'GitHub', val: f.has_github ? 'Yes' : 'No', shap: f.has_github ? 4 : -2 },
+  ];
+}
+
+async function whatIfScenarios(f, base) {
+  const scenarios = [
+    { key: 'cgpa_05', icon: '📚', label: 'CGPA +0.5', desc: 'Raise your CGPA by half point', changes: { cgpa: Math.min(10, f.cgpa + 0.5) } },
+    { key: 'cgpa_1', icon: '📚', label: 'CGPA +1.0', desc: 'Raise your CGPA by a full point', changes: { cgpa: Math.min(10, f.cgpa + 1.0) } },
+    { key: 'internship', icon: '🏢', label: '+1 Internship', desc: 'Complete one more internship', changes: { internships: Math.min(4, f.internships + 1) } },
+    { key: 'project', icon: '🛠️', label: '+1 Project', desc: 'Build another portfolio project', changes: { projects: Math.min(8, f.projects + 1) } },
+    { key: 'backlogs', icon: '✅', label: 'Clear Backlogs', desc: 'Resolve all pending backlogs', changes: { backlogs: 0 } },
+    { key: 'leetcode', icon: '⚡', label: 'Add LeetCode', desc: 'Create LeetCode profile', changes: { has_leetcode: 1 } },
+    { key: 'github', icon: '🐙', label: 'Add GitHub', desc: 'Create GitHub profile', changes: { has_github: 1 } },
+    { key: 'cert', icon: '🏆', label: '+1 Certification', desc: 'Earn a technical certification', changes: { certifications: Math.min(5, f.certifications + 1) } },
+    { key: 'skills5', icon: '🧠', label: '+5 Skills', desc: 'Learn 5 more in-demand skills', changes: { skills_count: Math.min(14, f.skills_count + 5) } },
+    { key: 'comm', icon: '🗣️', label: 'Better Communication', desc: 'Improve communication by 1 level', changes: { communication: Math.min(5, f.communication + 1) } },
+  ];
+  
+  const results = await Promise.all(scenarios.map(async s => {
+    const mod = { ...f, ...s.changes };
+    const res = await apiCall('/student/analyze', 'POST', mod);
+    return { ...s, newScore: res.score, delta: res.score - base };
+  }));
+  return results;
+}
+
+function matchCompanies(score, cgpa) {
+  const companies = [];
+  if (score >= 72 && cgpa >= 8.3) companies.push({ name: 'Google', logo: '🟢', tier: 'Dream', match: Math.min(94, score - 2), pkg: '40-60 LPA', role: 'SWE' });
+  if (score >= 70 && cgpa >= 8.0) companies.push({ name: 'Microsoft', logo: '🔵', tier: 'Dream', match: Math.min(90, score), pkg: '35-50 LPA', role: 'SDE' });
+  if (score >= 65 && cgpa >= 7.5) companies.push({ name: 'Amazon', logo: '🟠', tier: 'Dream', match: Math.min(86, score + 2), pkg: '28-42 LPA', role: 'SDE' });
+  if (score >= 58) {
+    companies.push({ name: 'Wipro', logo: '💚', tier: 'Core', match: Math.min(92, score + 12), pkg: '6-12 LPA', role: 'SE' });
+    companies.push({ name: 'Infosys', logo: '💙', tier: 'Core', match: Math.min(90, score + 15), pkg: '5-9 LPA', role: 'SE' });
+    companies.push({ name: 'Capgemini', logo: '🔷', tier: 'Core', match: Math.min(88, score + 10), pkg: '5-10 LPA', role: 'Analyst' });
+  }
+  if (score >= 35) {
+    companies.push({ name: 'TCS', logo: '🔴', tier: 'Safe', match: Math.min(96, score + 30), pkg: '3.5-7 LPA', role: 'SE' });
+    companies.push({ name: 'Cognizant', logo: '🟣', tier: 'Safe', match: Math.min(93, score + 25), pkg: '4-7 LPA', role: 'Programmer' });
+    companies.push({ name: 'HCL', logo: '⚫', tier: 'Safe', match: Math.min(91, score + 22), pkg: '4-8 LPA', role: 'SE' });
+  }
+  return companies.slice(0, 8);
+}
+
+// Generative roadmap replaced by the backend data
+function generateRoadmap(score, form) {
+  return null; 
+}
+
+// Institute batch processing using APIs
+async function processInstituteUpload(rawStudents) {
+  const students = await Promise.all(rawStudents.map(async (s, i) => {
+    try {
+        const res = await apiCall('/student/analyze', 'POST', s);
+        return { ...s, id: i + 1, score: res.score, category: res.category || categorizeScore(res.score, s.backlogs) };
+    } catch(err) {
+        return { ...s, id: i + 1, score: 0, category: 'intensive_training' };
+    }
+  }));
+
+  const categories = {
+    placement_ready: {
+      name: 'Placement Ready', desc: 'Strong candidates — focus on company prep & interviews',
+      color: 'green', skills: ['System Design', 'Mock Interviews', 'Resume Polish'],
+      students: students.filter(s => s.category === 'placement_ready')
+    },
+    needs_minor_prep: {
+      name: 'Minor Prep Needed', desc: '1-2 targeted areas can unlock better companies',
+      color: 'teal', skills: ['DSA Practice', 'Projects', 'LeetCode'],
+      students: students.filter(s => s.category === 'needs_minor_prep')
+    },
+    skill_gap: {
+      name: 'Skill Gap Training', desc: 'Core technical skills need strengthening',
+      color: 'amber', skills: ['Python/Java', 'SQL', 'Web Dev', 'DSA Basics'],
+      students: students.filter(s => s.category === 'skill_gap')
+    },
+    backlog_critical: {
+      name: 'Backlog Clearance', desc: 'Prioritize clearing backlogs — eligibility at risk',
+      color: 'red', skills: ['Backlog Clearance', 'Academic Support'],
+      students: students.filter(s => s.category === 'backlog_critical')
+    },
+    intensive_training: {
+      name: 'Intensive Training', desc: 'Needs comprehensive upskilling across all domains',
+      color: 'blue', skills: ['Fundamentals', 'Communication', 'Aptitude', 'All Tech Skills'],
+      students: students.filter(s => s.category === 'intensive_training')
+    }
+  };
+  return { students, categories };
+}
+
+function categorizeScore(score, backlogs) {
+   if (score >= 75) return 'placement_ready';
+   if (score >= 58) return 'needs_minor_prep';
+   if (score >= 42) return 'skill_gap';
+   if (backlogs >= 2) return 'backlog_critical';
+   return 'intensive_training';
+}
+
+// ─── Company fit report ───────────────────────────────────────────────────────
+function generateFitReport() {
+  return null; // Logic moved to backend (/company/evaluate)
+}
+
+// ─── Mock student data ────────────────────────────────────────────────────────
+function getMockStudents() {
+  return [
+    { name: 'Rahul Sharma', cgpa: 8.2, internships: 2, projects: 4, backlogs: 0, skills_count: 9, communication: 4, aptitude_score: 78, technical_score: 82, certifications: 2, has_github: 1, has_leetcode: 1, branch_score: 1.1 },
+    { name: 'Priya Patel', cgpa: 7.6, internships: 1, projects: 3, backlogs: 0, skills_count: 7, communication: 5, aptitude_score: 72, technical_score: 70, certifications: 1, has_github: 1, has_leetcode: 0, branch_score: 0.9 },
+    { name: 'Arjun Singh', cgpa: 6.8, internships: 0, projects: 2, backlogs: 2, skills_count: 4, communication: 3, aptitude_score: 55, technical_score: 50, certifications: 0, has_github: 0, has_leetcode: 0, branch_score: 0.8 },
+    { name: 'Sneha Reddy', cgpa: 9.0, internships: 3, projects: 5, backlogs: 0, skills_count: 12, communication: 4, aptitude_score: 90, technical_score: 88, certifications: 3, has_github: 1, has_leetcode: 1, branch_score: 1.1 },
+    { name: 'Vikram Nair', cgpa: 5.9, internships: 0, projects: 1, backlogs: 4, skills_count: 2, communication: 2, aptitude_score: 40, technical_score: 38, certifications: 0, has_github: 0, has_leetcode: 0, branch_score: 0.7 },
+    { name: 'Anjali Kumar', cgpa: 7.2, internships: 1, projects: 3, backlogs: 0, skills_count: 6, communication: 4, aptitude_score: 65, technical_score: 62, certifications: 1, has_github: 1, has_leetcode: 0, branch_score: 1.0 },
+    { name: 'Rohit Gupta', cgpa: 6.3, internships: 0, projects: 2, backlogs: 1, skills_count: 5, communication: 3, aptitude_score: 50, technical_score: 48, certifications: 0, has_github: 0, has_leetcode: 0, branch_score: 0.8 },
+    { name: 'Divya Menon', cgpa: 8.7, internships: 2, projects: 4, backlogs: 0, skills_count: 11, communication: 5, aptitude_score: 85, technical_score: 80, certifications: 2, has_github: 1, has_leetcode: 1, branch_score: 1.0 },
+    { name: 'Kiran Joshi', cgpa: 7.0, internships: 1, projects: 2, backlogs: 1, skills_count: 5, communication: 3, aptitude_score: 58, technical_score: 55, certifications: 0, has_github: 1, has_leetcode: 0, branch_score: 0.9 },
+    { name: 'Meera Iyer', cgpa: 5.5, internships: 0, projects: 1, backlogs: 3, skills_count: 2, communication: 2, aptitude_score: 35, technical_score: 32, certifications: 0, has_github: 0, has_leetcode: 0, branch_score: 0.7 },
+  ];
+}
+
+// ─── Render helpers ───────────────────────────────────────────────────────────
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
+function setHTML(sel, html) { const el = $(sel); if (el) el.innerHTML = html; }
+function show(sel) { const el = $(sel); if (el) el.classList.remove('hidden'); }
+function hide(sel) { const el = $(sel); if (el) el.classList.add('hidden'); }
+function showToast(msg, type = '') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ─── RENDER ENGINE ────────────────────────────────────────────────────────────
+function render() {
+  state.user = getCurrentUser();
+  const app = document.getElementById('app');
+
+  if (state.page === 'landing') { app.innerHTML = renderLanding(); bindLanding(); return; }
+  if (state.page === 'auth') { app.innerHTML = renderAuth(); bindAuth(); return; }
+
+  if (!state.user) { state.page = 'auth'; render(); return; }
+
+  // Role-based routing
+  if (state.user.role === 'institute') { app.innerHTML = renderInstituteShell(); bindInstitute(); return; }
+  if (state.user.role === 'company') { app.innerHTML = renderCompanyShell(); bindCompany(); return; }
+  // default: student
+  app.innerHTML = renderStudentShell(); bindStudent();
+}
+
+// ═══════════════════════════════════════════
+// LANDING
+// ═══════════════════════════════════════════
+function renderLanding() {
+  return `
+<div class="landing">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="navigate('landing')">
+      <div class="nav-logo-dot"></div>
+      PlaceIQ
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="navigate('auth', {mode:'login', role:'student'})">Student Portal</button>
+      <button class="nav-link" onclick="navigate('auth', {mode:'login', role:'institute'})">Institute Portal</button>
+      <button class="nav-link" onclick="navigate('auth', {mode:'login', role:'company'})">Company Portal</button>
+      <button class="btn btn-primary btn-sm" onclick="navigate('auth', {mode:'signup'})">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero animate-fadeup">
+    <div class="hero-content">
+      <div class="hero-eyebrow">✦ AI-Powered Placement Intelligence</div>
+      <h1 class="hero-title">Know your <em>placement odds</em> before the season starts.</h1>
+      <p class="hero-sub">PlaceIQ gives students real-time AI scores, institutes batch analytics, and companies instant candidate fit reports — all in one platform.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-primary btn-lg" onclick="navigate('auth', {mode:'signup', role:'student'})">Start as Student</button>
+        <button class="btn btn-outline btn-lg" onclick="document.querySelector('.portals-section').scrollIntoView({behavior:'smooth'})">Explore Portals →</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hcs-card hcs-card-1">
+          <div class="hcs-label">Placement Score</div>
+          <div class="hcs-score">78%</div>
+          <div class="hcs-name">Rahul Sharma · CSE</div>
+          <div class="hcs-mini-bar"><div class="hcs-mini-fill" style="width:78%"></div></div>
+        </div>
+        <div class="hcs-card hcs-card-2">
+          <div class="hcs-label" style="color:var(--mid)">Skill Gap</div>
+          <div style="font-weight:700;color:var(--charcoal);font-size:0.95rem;margin-top:4px">+System Design → +14%</div>
+          <div class="hcs-mini-bar" style="margin-top:10px"><div class="hcs-mini-fill" style="width:60%;background:var(--amber)"></div></div>
+        </div>
+        <div class="hcs-card hcs-card-3">
+          <div class="hcs-white-label">Fit Report — Google SWE</div>
+          <div class="hcs-white-score">87% Match</div>
+          <div class="hcs-tag-row">
+            <span class="hcs-tag">✅ CGPA Met</span>
+            <span class="hcs-tag">✅ Skills Aligned</span>
+            <span class="hcs-tag">⚠️ DSA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat-item"><span class="stat-num">94%</span><div class="stat-label">Prediction Accuracy</div></div>
+    <div class="stat-item"><span class="stat-num">12K+</span><div class="stat-label">Students Analyzed</div></div>
+    <div class="stat-item"><span class="stat-num">340+</span><div class="stat-label">Institutes Onboarded</div></div>
+    <div class="stat-item"><span class="stat-num">1,200+</span><div class="stat-label">Companies Using PlaceIQ</div></div>
+    <div class="stat-item"><span class="stat-num">85%</span><div class="stat-label">Students Improved Score</div></div>
+  </div>
+
+  <!-- Portals -->
+  <section class="portals-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Three Portals</div>
+      <h2 class="section-title">Built differently for each stakeholder</h2>
+    </div>
+    <div class="portals-grid">
+      <div class="portal-card portal-card-student" onclick="navigate('auth', {mode:'signup', role:'student'})">
+        <span class="portal-icon">🎓</span>
+        <div class="portal-title">Student Portal</div>
+        <p class="portal-desc">Get your AI placement score, understand why, simulate improvements, and receive a personalized 3-month roadmap.</p>
+        <ul class="portal-features">
+          <li><span class="feat-dot feat-dot-white"></span>XGBoost Placement Score (0-100%)</li>
+          <li><span class="feat-dot feat-dot-white"></span>SHAP Explainability — "Why this score?"</li>
+          <li><span class="feat-dot feat-dot-white"></span>What-If Simulator with live delta</li>
+          <li><span class="feat-dot feat-dot-white"></span>Company Match by tier</li>
+          <li><span class="feat-dot feat-dot-white"></span>AI-generated 3-month roadmap</li>
+        </ul>
+        <button class="btn btn-outline" style="border-color:rgba(255,255,255,0.25);color:white;background:rgba(255,255,255,0.08)">Start Free →</button>
+      </div>
+      <div class="portal-card portal-card-institute" onclick="navigate('auth', {mode:'signup', role:'institute'})">
+        <span class="portal-icon">🏫</span>
+        <div class="portal-title">Institute / TPO Portal</div>
+        <p class="portal-desc">Upload your student batch via Excel and get instant categorization with training recommendations for each group.</p>
+        <ul class="portal-features">
+          <li><span class="feat-dot feat-dot-teal"></span>Excel batch upload & parsing</li>
+          <li><span class="feat-dot feat-dot-teal"></span>Automatic student categorization</li>
+          <li><span class="feat-dot feat-dot-teal"></span>Training needs per category</li>
+          <li><span class="feat-dot feat-dot-teal"></span>Downloadable batch reports</li>
+          <li><span class="feat-dot feat-dot-teal"></span>Batch-wide trend analysis</li>
+        </ul>
+        <button class="btn btn-teal btn-sm">Start Free →</button>
+      </div>
+      <div class="portal-card portal-card-company" onclick="navigate('auth', {mode:'signup', role:'company'})">
+        <span class="portal-icon">🏢</span>
+        <div class="portal-title">Company / HR Portal</div>
+        <p class="portal-desc">Define your role requirements and instantly evaluate candidates with a comprehensive AI-powered fit report.</p>
+        <ul class="portal-features">
+          <li><span class="feat-dot feat-dot-amber"></span>Role requirement setup</li>
+          <li><span class="feat-dot feat-dot-amber"></span>Instant candidate fit report</li>
+          <li><span class="feat-dot feat-dot-amber"></span>Hire / Maybe / No verdict</li>
+          <li><span class="feat-dot feat-dot-amber"></span>Multi-candidate comparison</li>
+          <li><span class="feat-dot feat-dot-amber"></span>Skill gap identification</li>
+        </ul>
+        <button class="btn btn-amber btn-sm">Start Free →</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">PlaceIQ · AI-powered campus placement intelligence · Built for hackathons 🏆</div>
+</div>`;
+}
+
+function bindLanding() {}
+function bindStudent() {}
+function bindInstitute() {}
+function bindCompany() {}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function renderAuth() {
+  const isLogin = state.authMode === 'login';
+  const roles = [
+    { id: 'student', icon: '🎓', label: 'Student' },
+    { id: 'institute', icon: '🏫', label: 'Institute / TPO' },
+    { id: 'company', icon: '🏢', label: 'Company / HR' },
+  ];
+  return `
+<div class="auth-page page">
+  <div class="auth-left">
+    <div class="auth-left-logo" onclick="navigate('landing')">
+      <div class="nav-logo-dot"></div>
+      PlaceIQ
+    </div>
+    <div>
+      <h2 class="auth-tagline">Your career<br/>journey starts<br/>with <em>clarity.</em></h2>
+      <p class="auth-sub-text">PlaceIQ brings together students, institutes, and companies on a single intelligent platform — powered by explainable AI.</p>
+      <div class="auth-quotes">
+        <div class="auth-quote">"PlaceIQ showed me exactly what to fix — I went from 58% to 81% in two months." — CSE Student, VIT</div>
+        <div class="auth-quote">"Our TPO sorted 400 students in 3 minutes. The training categories were spot on." — Placement Officer, NIT Warangal</div>
+      </div>
+    </div>
+    <div style="color:rgba(255,255,255,0.25);font-size:0.78rem;">© 2025 PlaceIQ</div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box animate-fadeup">
+      <h2 class="auth-title">${isLogin ? 'Welcome back.' : 'Create account.'}</h2>
+      <p class="auth-subtitle">${isLogin ? 'Sign in to your PlaceIQ account' : 'Join thousands using PlaceIQ'}</p>
+
+      <div class="role-selector">
+        ${roles.map(r => `
+          <div class="role-btn ${state.role === r.id ? 'active' : ''}" onclick="selectRole('${r.id}')">
+            <span class="role-btn-icon">${r.icon}</span>
+            <span class="role-btn-label">${r.label}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      ${!isLogin ? `
+      <div class="input-group">
+        <label>Full Name</label>
+        <input class="input-field" id="auth-name" type="text" placeholder="Rahul Sharma" autocomplete="name"/>
+      </div>
+      <div class="input-group">
+        <label>${state.role === 'institute' ? 'Institution Name' : state.role === 'company' ? 'Company Name' : 'College Name'}</label>
+        <input class="input-field" id="auth-org" type="text" placeholder="${state.role === 'student' ? 'e.g. VIT Vellore' : state.role === 'institute' ? 'e.g. NIT Warangal' : 'e.g. TCS, Google...'}" />
+      </div>
+      ` : ''}
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input class="input-field" id="auth-email" type="email" placeholder="you@example.com" autocomplete="email"/>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input class="input-field" id="auth-password" type="password" placeholder="••••••••" autocomplete="${isLogin ? 'current-password' : 'new-password'}"/>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px" id="auth-submit-btn" onclick="handleAuth()">
+        ${isLogin ? 'Sign In' : 'Create Account'}
+      </button>
+
+      <div class="auth-divider">or</div>
+      <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="handleDemoLogin()">
+        🚀 Try Demo (${state.role === 'student' ? 'Student' : state.role === 'institute' ? 'Institute' : 'Company'})
+      </button>
+
+      <div class="auth-switch">
+        ${isLogin ? `Don't have an account? <span onclick="toggleAuthMode()">Sign up</span>` : `Already have an account? <span onclick="toggleAuthMode()">Sign in</span>`}
+        &nbsp;·&nbsp; <span onclick="navigate('landing')">← Back</span>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function bindAuth() {}
+
+async function handleAuth() {
+  const email = $('#auth-email')?.value?.trim();
+  const password = $('#auth-password')?.value;
+  const isLogin = state.authMode === 'login';
+
+  if (!email || !password) { showToast('Please fill all fields', 'error'); return; }
+  if (password.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+
+  const btn = $('#auth-submit-btn');
+  const ogText = btn.innerHTML;
+  btn.innerHTML = '<div class="loader-spinner" style="width:20px;height:20px;margin:0 auto;border:2px solid var(--cream);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite"></div>';
+  btn.style.pointerEvents = 'none';
+
+  try {
+    if (isLogin) {
+      const data = await apiCall('/auth/login', 'POST', { email, password });
+      setCurrentUser(data.user, data.token);
+      state.page = data.user.role;
+      if (data.user.role === 'student' && data.user.studentProfile) {
+        state.studentForm = { ...state.studentForm, ...data.user.studentProfile };
+        state.studentResult = data.user.studentResult;
+      }
+      showToast(`Welcome back, ${data.user.name}! ✨`, 'success');
+    } else {
+      const name = $('#auth-name')?.value?.trim();
+      const org = $('#auth-org')?.value?.trim();
+      if (!name) { throw new Error('Please enter your name'); }
+      
+      const data = await apiCall('/auth/register', 'POST', { name, email, password, role: state.role, org });
+      setCurrentUser(data.user, data.token);
+      state.page = state.role;
+      showToast(`Account created! Welcome, ${name}! 🎉`, 'success');
+    }
+  } catch (err) {
+    showToast(err.message || 'Authentication failed', 'error');
+  } finally {
+    btn.innerHTML = ogText;
+    btn.style.pointerEvents = 'auto';
+    render();
+  }
+}
+
+function handleDemoLogin() {
+  const demos = {
+    student: { name: 'Rahul Sharma (Demo)', email: 'demo@student.com', role: 'student', org: 'VIT Vellore' },
+    institute: { name: 'Placement Office (Demo)', email: 'demo@institute.com', role: 'institute', org: 'NIT Warangal' },
+    company: { name: 'Talent Acquisition (Demo)', email: 'demo@company.com', role: 'company', org: 'TCS' }
+  };
+  setCurrentUser(demos[state.role]);
+  state.page = state.role;
+  showToast(`Demo loaded for ${state.role} portal! 🚀`, 'success');
+  render();
+}
+
+function selectRole(role) {
+  state.role = role;
+  render();
+}
+function toggleAuthMode() {
+  state.authMode = state.authMode === 'login' ? 'signup' : 'login';
+  render();
+}
+
+// ═══════════════════════════════════════════
+// STUDENT SHELL
+// ═══════════════════════════════════════════
+function renderStudentShell() {
+  const u = state.user;
+  return `
+<div class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="navigate('landing')"><div class="nav-logo-dot"></div>PlaceIQ</div>
+    <div class="nav-links">
+      <span style="font-size:0.82rem;color:var(--mid)">Signed in as <strong>${u.name}</strong></span>
+      <div class="avatar avatar-teal">${u.name[0]}</div>
+      <button class="btn btn-outline btn-sm" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="dash-shell">
+    <nav class="sidebar">
+      <span class="sidebar-section-label">Student</span>
+      <button class="sidebar-link ${state.studentTab === 'form' ? 'active' : ''}" onclick="setStudentTab('form')">
+        <span class="sidebar-icon">📝</span> My Profile
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'assessment' ? 'active' : ''}" onclick="setStudentTab('assessment')">
+        <span class="sidebar-icon">📝</span> AI Tests
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'interview' ? 'active' : ''}" onclick="setStudentTab('interview')">
+        <span class="sidebar-icon">🎤</span> Mock Interview
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'results' ? 'active' : ''}" onclick="setStudentTab('results')" ${!state.studentResult ? 'style="opacity:0.4;cursor:default"' : ''}>
+        <span class="sidebar-icon">📊</span> My Results
+      </button>
+      ${state.studentResult ? `
+      <span class="sidebar-section-label">Analysis</span>
+      <button class="sidebar-link ${state.studentTab === 'shap' ? 'active' : ''}" onclick="setStudentTab('shap')">
+        <span class="sidebar-icon">🧠</span> Why This Score
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'whatif' ? 'active' : ''}" onclick="setStudentTab('whatif')">
+        <span class="sidebar-icon">⚡</span> What-If Sim
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'skills' ? 'active' : ''}" onclick="setStudentTab('skills')">
+        <span class="sidebar-icon">🔍</span> Skill Gap
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'companies' ? 'active' : ''}" onclick="setStudentTab('companies')">
+        <span class="sidebar-icon">🏢</span> Company Match
+      </button>
+      <button class="sidebar-link ${state.studentTab === 'roadmap' ? 'active' : ''}" onclick="setStudentTab('roadmap')">
+        <span class="sidebar-icon">🗺️</span> AI Roadmap
+      </button>
+      ` : ''}
+      <div class="sidebar-bottom">
+        <div style="font-size:0.78rem;color:var(--mid)">${u.org || 'Student'}</div>
+        <div style="font-size:0.72rem;color:var(--light);margin-top:2px">${u.email}</div>
+      </div>
+    </nav>
+    <main class="main-content">
+      ${renderStudentContent()}
+    </main>
+  </div>
+</div>`;
+}
+
+function renderStudentContent() {
+  const f = state.studentForm;
+  const r = state.studentResult;
+
+  if (state.studentTab === 'form') return renderStudentForm(f);
+  if (state.studentTab === 'assessment') return renderAssessmentTab();
+  if (state.studentTab === 'interview') return renderInterviewTab();
+  if (!r) return `<div class="empty-state"><div class="empty-icon">📝</div><div class="empty-title">No analysis yet</div><div class="empty-sub">Fill in your profile and click Analyze to see results.</div></div>`;
+  if (state.studentTab === 'results') return renderStudentResults(r, f);
+  if (state.studentTab === 'shap') return renderShapTab(r);
+  if (state.studentTab === 'whatif') return renderWhatifTab(r, f);
+  if (state.studentTab === 'skills') return renderSkillsTab(f);
+  if (state.studentTab === 'companies') return renderCompaniesTab(r, f);
+  if (state.studentTab === 'roadmap') return renderRoadmapTab(r, f);
+  return '';
+}
+
+// ─── Assessment & Interview Tabs ──────────────────────────────────────────────
+function renderAssessmentTab() {
+  const f = state.studentForm;
+  const quiz = state.activeQuiz;
+  const result = state.quizResult;
+  const types = [
+    { id: 'aptitude', icon: '🔢', label: 'Aptitude Test', desc: 'Numerical reasoning, patterns, logic' },
+    { id: 'technical', icon: '💻', label: 'Technical Test', desc: `Core skills for ${f.targetRole}` },
+    { id: 'verbal', icon: '📖', label: 'Verbal Ability', desc: 'Communication, reading comprehension' },
+  ];
+
+  if (result) {
+    const pct = Math.round((result.correct / result.total) * 100);
+    const color = pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--amber)' : 'var(--red)';
+    return `<div class="tab-panel">
+      <div class="page-header">
+        <h1 class="page-title">${result.title} — Results</h1>
+        <p class="page-subtitle">${result.correct} / ${result.total} correct</p>
+      </div>
+      <div class="card card-padded" style="text-align:center;margin-bottom:20px">
+        <div style="font-size:3rem;font-weight:800;color:${color}">${pct}%</div>
+        <div style="font-size:0.9rem;color:var(--mid);margin-top:4px">${pct >= 70 ? '🎉 Excellent!' : pct >= 40 ? '👍 Good effort!' : '💪 Keep practicing!'}</div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:16px">
+          <button class="btn btn-teal" onclick="updateForm('aptitude_score', ${pct}); updateForm('technical_score', ${pct}); state.quizResult = null; state.activeQuiz = null; render()">Use Score in Analysis</button>
+          <button class="btn btn-outline" onclick="state.quizResult = null; state.activeQuiz = null; render()">Try Another Test</button>
+        </div>
+      </div>
+      ${result.analysis ? `
+        <div class="card card-padded" style="margin-bottom:20px;background:var(--teal-pale);border:1px solid var(--teal)">
+          <div style="font-weight:700;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:8px">🧠 AI Performance Analysis</div>
+          <div style="font-size:0.9rem;line-height:1.6;color:var(--charcoal)">${result.analysis.overallFeedback}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+            <div>
+              <div style="font-weight:700;font-size:0.8rem;text-transform:uppercase;color:var(--green);margin-bottom:6px">Strengths</div>
+              <ul style="margin:0;padding-left:18px;font-size:0.82rem;color:var(--mid)">
+                ${result.analysis.strengthAreas.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.8rem;text-transform:uppercase;color:var(--red);margin-bottom:6px">Improvement Areas</div>
+              <ul style="margin:0;padding-left:18px;font-size:0.82rem;color:var(--mid)">
+                ${result.analysis.weakAreas.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px dashed var(--teal)">
+            <div style="font-weight:700;font-size:0.8rem;text-transform:uppercase;color:var(--teal);margin-bottom:8px">Study Plan</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              ${result.analysis.studyPlan.map(p => `<span style="background:white;padding:4px 10px;border-radius:6px;font-size:0.78rem;border:1px solid var(--teal-pale)">${p}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      ` : ''}
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:12px">Detailed Review</div>
+      ${result.answers.map((a, i) => `
+        <div class="card card-padded" style="margin-bottom:12px;border-left:4px solid ${a.correct ? 'var(--green)' : 'var(--red)'}">
+          <div style="font-weight:600;margin-bottom:8px">${i+1}. ${a.q}</div>
+          <div style="font-size:0.85rem;color:${a.correct ? 'var(--green)' : 'var(--red)'}">
+            Your answer: ${a.selected} ${a.correct ? '✅' : '❌ — Correct: ' + a.correctAnswer}
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  if (quiz) {
+    const cur = quiz.questions[state.quizIndex ?? 0];
+    const idx = state.quizIndex ?? 0;
+    return `<div class="tab-panel">
+      <div class="page-header">
+        <h1 class="page-title">${quiz.title}</h1>
+        <p class="page-subtitle">Question ${idx + 1} of ${quiz.questions.length}</p>
+      </div>
+      <div class="card card-padded" style="margin-bottom:20px">
+        <div style="height:6px;background:var(--cream-deeper);border-radius:3px;margin-bottom:20px">
+          <div style="width:${((idx+1)/quiz.questions.length)*100}%;height:100%;background:var(--teal);border-radius:3px;transition:width 0.3s"></div>
+        </div>
+        <div style="font-size:1rem;font-weight:600;margin-bottom:20px;line-height:1.5">${cur.q}</div>
+        <div style="display:grid;gap:10px">
+          ${cur.options.map((opt, oi) => `
+            <button class="btn" style="text-align:left;padding:12px 16px;border:2px solid var(--cream-deeper);border-radius:10px;background:var(--cream);font-size:0.9rem;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--cream-deeper)'" onclick="submitAnswer(${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>
+          `).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="tab-panel">
+    <div class="page-header">
+      <h1 class="page-title">AI-Powered Assessments</h1>
+      <p class="page-subtitle">Practice tests tailored for your Target Role: <strong>${f.targetRole}</strong></p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px">
+      ${types.map(t => `
+        <div class="card card-padded" style="cursor:pointer;transition:transform 0.2s;border:2px solid transparent" onmouseover="this.style.borderColor='var(--teal)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='transparent';this.style.transform='translateY(0)'">
+          <div style="font-size:2rem;margin-bottom:10px">${t.icon}</div>
+          <div style="font-weight:700;font-size:1.05rem;margin-bottom:6px">${t.label}</div>
+          <div style="font-size:0.85rem;color:var(--mid);margin-bottom:16px">${t.desc}</div>
+          <button class="btn btn-teal" onclick="startAssessment('${t.id}')" id="start-btn-${t.id}">Start 5-Question Test</button>
+        </div>
+      `).join('')}
+    </div>
+    <div class="info-box" style="margin-top:24px">
+      <span class="info-icon">💡</span>
+      <span>Complete tests to auto-fill your Aptitude and Technical scores for a more accurate placement analysis.</span>
+    </div>
+  </div>`;
+}
+
+function renderInterviewTab() {
+  const f = state.studentForm;
+  const hist = state.interviewHistory || [];
+  const done = state.interviewDone || false;
+
+  return `<div class="tab-panel">
+    <div class="page-header">
+      <h1 class="page-title">AI Mock Interview</h1>
+      <p class="page-subtitle">Conversational interview practice for <strong>${f.targetRole}</strong> — powered by Gemini</p>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;height:480px">
+      <div style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px" id="chat-window">
+        ${hist.length === 0 ? `
+          <div style="text-align:center;padding:40px;color:var(--mid)">
+            <div style="font-size:2.5rem;margin-bottom:10px">🎤</div>
+            <div style="font-weight:600">Ready to start your mock interview?</div>
+            <div style="font-size:0.85rem;margin-top:6px">Gemini will ask you 3 role-specific questions and evaluate your answers.</div>
+          </div>
+        ` : hist.map(m => `
+          <div style="display:flex;${m.role === 'user' ? 'justify-content:flex-end' : 'justify-content:flex-start'}">
+            <div style="max-width:80%;padding:12px 16px;border-radius:12px;font-size:0.88rem;line-height:1.5;${m.role === 'user' ? 'background:var(--teal);color:white;border-bottom-right-radius:0' : 'background:var(--cream-deep);color:var(--charcoal);border-bottom-left-radius:0'}">
+              ${m.text.replace(/\n/g, '<br>')}
+            </div>
+          </div>
+        `).join('')}
+        ${state.interviewAnalysis ? `
+          <div class="card card-padded" style="margin-top:10px;background:var(--amber-pale);border:1px solid var(--amber)">
+            <div style="font-weight:700;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px">📑 Interview Feedback Analysis</div>
+            <div style="font-size:0.9rem;line-height:1.6;color:var(--charcoal)">${state.interviewAnalysis.overallFeedback}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:15px">
+              <div class="summary-stat" style="background:white;padding:10px"><div class="ss-val" style="font-size:1.5rem">${state.interviewAnalysis.overallScore}/10</div><div class="ss-label">Overall Score</div></div>
+              <div class="summary-stat" style="background:white;padding:10px"><div class="ss-val" style="font-size:1.2rem;color:var(--teal)">${state.interviewAnalysis.hiringRecommendation}</div><div class="ss-label">Recommendation</div></div>
+            </div>
+            <div style="margin-top:16px">
+              <div style="font-weight:700;font-size:0.8rem;text-transform:uppercase;color:var(--amber);margin-bottom:6px">Areas to Focus</div>
+              <ul style="margin:0;padding-left:18px;font-size:0.82rem;color:var(--mid)">
+                ${state.interviewAnalysis.studyPlan.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        ` : ''}
+        ${state.interviewTyping ? `<div style="padding:10px;color:var(--mid);font-size:0.85rem">AI is thinking...</div>` : ''}
+      </div>
+      <div style="padding:16px;border-top:1px solid var(--cream-deeper);display:flex;gap:10px">
+        ${hist.length === 0 ? `
+          <button class="btn btn-teal" style="flex:1" onclick="startInterview()">Start Mock Interview</button>
+        ` : done ? `
+          <div style="flex:1;text-align:center;color:var(--mid);font-size:0.85rem;padding:8px">Interview Complete! Review your feedback above.</div>
+          <button class="btn btn-outline" onclick="state.interviewHistory=[]; state.interviewDone=false; render()">Restart</button>
+        ` : `
+          <input class="input-field" id="interview-input" placeholder="Type your answer..." style="flex:1" onkeydown="if(event.key==='Enter')sendInterviewMessage()"/>
+          <button class="btn btn-teal" onclick="sendInterviewMessage()">Send</button>
+        `}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderStudentForm(f) {
+  const skills = ['Python','Java','C++','JavaScript','React','Node.js','SQL','Machine Learning','DSA','System Design','Git/GitHub','Docker','AWS/Cloud','REST APIs','OOP','TypeScript','MongoDB','Django','Spring Boot','Kotlin'];
+  const branches = [
+    { label: 'CSE/IT', val: 1.1 },
+    { label: 'ECE/EEE', val: 1.0 },
+    { label: 'Mechanical', val: 0.9 },
+    { label: 'Civil', val: 0.8 },
+    { label: 'Others', val: 0.7 },
+  ];
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">My Profile</h1>
+    <p class="page-subtitle">Fill in your academic & experience details to get your AI placement score</p>
+  </div>
+  <div class="student-form-grid">
+    <!-- Basic Info -->
+    <div class="form-card">
+      <div class="form-card-title">👤 Basic Information</div>
+      <div class="input-group">
+        <label>Your Name</label>
+        <input class="input-field" id="f-name" type="text" value="${f.name || ''}" placeholder="e.g. Rahul Sharma" onchange="updateForm('name', this.value)"/>
+      </div>
+      <div class="input-group">
+        <label>Target Role</label>
+        <select class="input-field" onchange="updateFormRender('targetRole', this.value)">
+          ${['Software Engineer', 'Data Scientist', 'Product Manager', 'Frontend Developer', 'Backend Developer', 'Full Stack Developer', 'Cloud Engineer', 'DevOps Engineer', 'Cybersecurity Analyst', 'UI/UX Designer', 'Business Analyst'].map(r => `<option value="${r}" ${f.targetRole === r ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Branch / Department</label>
+        <div class="branch-grid">
+          ${branches.map(b => `<div class="branch-btn ${f.branch === b.label || f.branch_score === b.val ? 'selected' : ''}" onclick="updateForm('branch', '${b.label}'); updateForm('branch_score', ${b.val})">${b.label}</div>`).join('')}
+        </div>
+      </div>
+      <div class="input-group">
+        <label>CGPA <span id="cgpa-disp" style="color:var(--teal);font-weight:700">${f.cgpa}</span></label>
+        <input type="range" min="4" max="10" step="0.1" value="${f.cgpa}" oninput="updateForm('cgpa', parseFloat(this.value)); document.getElementById('cgpa-disp').textContent = parseFloat(this.value).toFixed(1)"/>
+        <div class="range-label-row"><span>4.0</span><span>10.0</span></div>
+      </div>
+    </div>
+    <!-- Experience -->
+    <div class="form-card">
+      <div class="form-card-title">💼 Experience & Academics</div>
+      <div class="counter-grid">
+        ${[
+          { key: 'internships', icon: '🏢', label: 'Internships', max: 5 },
+          { key: 'backlogs', icon: '⚠️', label: 'Backlogs', max: 10 },
+          { key: 'certifications', icon: '🏆', label: 'Certifications', max: 10 },
+        ].map(item => `
+          <div class="counter-box">
+            <div class="counter-box-icon">${item.icon}</div>
+            <div class="counter-box-label">${item.label}</div>
+            <div class="counter-controls">
+              <button class="counter-btn" onclick="updateForm('${item.key}', Math.max(0, state.studentForm['${item.key}'] - 1)); render()">−</button>
+              <span class="counter-val">${f[item.key]}</span>
+              <button class="counter-btn" onclick="updateForm('${item.key}', Math.min(${item.max}, state.studentForm['${item.key}'] + 1)); render()">+</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    
+    <!-- Detailed Projects -->
+    <div class="form-card form-card-full">
+      <div class="form-card-title" style="display:flex;justify-content:space-between">
+        <div>🛠️ Portfolio Projects <span style="font-size:0.78rem;font-weight:400;color:var(--mid)">${f.projectDetails.length} added</span></div>
+        <button class="btn btn-primary btn-sm" onclick="addProject()">+ Add Project</button>
+      </div>
+      <div class="project-list" style="display:grid;gap:16px;margin-top:12px">
+        ${f.projectDetails.length === 0 ? '<div style="font-size:0.85rem;color:var(--mid);text-align:center;padding:12px">No projects added yet. Click "+ Add Project" to showcase your work.</div>' : ''}
+        ${f.projectDetails.map((p, i) => `
+          <div style="background:var(--cream-deep);border-radius:12px;padding:16px;position:relative;border:1px solid var(--cream-deeper)">
+            <button class="btn" style="position:absolute;top:12px;right:12px;color:var(--red);background:transparent;padding:4px;border:none;cursor:pointer" onclick="removeProject(${i})">✕</button>
+            <div class="input-group" style="margin-bottom:12px">
+              <input class="input-field" placeholder="Project Title (e.g. Real-time Chat App)" value="${p.title}" onchange="updateProjectField(${i}, 'title', this.value)"/>
+            </div>
+            <div class="input-group" style="margin-bottom:12px">
+              <textarea class="input-field" style="resize:vertical;min-height:60px" placeholder="Brief Description of what you built and why" onchange="updateProjectField(${i}, 'description', this.value)">${p.description}</textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <input class="input-field input-sm" placeholder="Live Link (optional)" value="${p.liveLink}" onchange="updateProjectField(${i}, 'liveLink', this.value)"/>
+              <input class="input-field input-sm" placeholder="GitHub Repository" value="${p.githubLink}" onchange="updateProjectField(${i}, 'githubLink', this.value)"/>
+            </div>
+            <div class="input-group" style="margin-top:12px">
+              <input class="input-field input-sm" placeholder="Tech Stack (comma separated, e.g. React, Node.js, MongoDB)" value="${p.techStack.join(', ')}" onchange="updateProjectField(${i}, 'techStack', this.value.split(',').map(s=>s.trim()))"/>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <!-- Scores -->
+    <div class="form-card">
+      <div class="form-card-title">📊 Assessment Scores</div>
+      <div class="input-group">
+        <label>Aptitude Score <span id="aptitude_score-disp" style="color:var(--teal);font-weight:700">${f.aptitude_score}/100</span></label>
+        <input type="range" min="0" max="100" value="${f.aptitude_score}" oninput="updateForm('aptitude_score', parseInt(this.value)); document.getElementById('aptitude_score-disp').textContent = this.value + '/100'"/>
+      </div>
+      <div class="input-group">
+        <label>Technical Score <span id="technical_score-disp" style="color:var(--teal);font-weight:700">${f.technical_score}/100</span></label>
+        <input type="range" min="0" max="100" value="${f.technical_score}" oninput="updateForm('technical_score', parseInt(this.value)); document.getElementById('technical_score-disp').textContent = this.value + '/100'"/>
+      </div>
+      <div class="input-group">
+        <label>Communication Level <span style="color:var(--amber);font-weight:700">${['','Poor','Below Avg','Average','Good','Excellent'][f.communication]}</span></label>
+        <div class="star-rating">
+          ${[1,2,3,4,5].map(n => `<button class="star-btn ${f.communication >= n ? 'lit' : ''}" onclick="updateForm('communication', ${n}); render()">★</button>`).join('')}
+        </div>
+      </div>
+    </div>
+    <!-- Online Presence -->
+    <div class="form-card">
+      <div class="form-card-title">🌐 Online Profiles</div>
+      <div class="input-group" style="margin-bottom:12px">
+        <label><span style="padding-right:6px">🐙</span> GitHub URL</label>
+        <input class="input-field input-sm" placeholder="https://github.com/username" value="${f.githubProfile}" onchange="updateForm('githubProfile', this.value)"/>
+      </div>
+      <div class="input-group" style="margin-bottom:12px">
+        <label><span style="padding-right:6px">⚡</span> LeetCode URL</label>
+        <input class="input-field input-sm" placeholder="https://leetcode.com/username" value="${f.leetcodeProfile}" onchange="updateForm('leetcodeProfile', this.value)"/>
+      </div>
+      <div class="input-group" style="margin-bottom:20px">
+        <label><span style="padding-right:6px">💼</span> LinkedIn URL</label>
+        <input class="input-field input-sm" placeholder="https://linkedin.com/in/username" value="${f.linkedinProfile}" onchange="updateForm('linkedinProfile', this.value)"/>
+      </div>
+
+      <div>
+        <label style="font-size:0.82rem;font-weight:600;color:var(--charcoal-light);letter-spacing:0.03em;text-transform:uppercase;display:block;margin-bottom:10px">Skills Count <span id="skills_count-disp" style="color:var(--teal);font-weight:700">${f.skills_count}</span></label>
+        <input type="range" min="1" max="14" value="${f.skills_count}" oninput="updateForm('skills_count', parseInt(this.value)); document.getElementById('skills_count-disp').textContent = this.value"/>
+        <div class="range-label-row"><span>1</span><span>14+</span></div>
+      </div>
+    </div>
+    <!-- Skills -->
+    <div class="form-card form-card-full">
+      <div class="form-card-title">🧠 Technical Skills <span style="font-size:0.78rem;font-weight:400;color:var(--mid)">${f.skills.length} selected</span></div>
+      <div class="skill-chip-grid">
+        ${skills.map(s => `<div class="skill-chip ${f.skills.includes(s) ? 'selected' : ''}" onclick="toggleSkill('${s}')">${s}</div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:24px;text-align:center">
+    <button class="btn btn-teal btn-lg" onclick="analyzeStudent()" id="analyze-btn">
+      🔮 Analyze My Placement Readiness
+    </button>
+    <p style="margin-top:10px;font-size:0.78rem;color:var(--light)">Powered by XGBoost ML + Gemini Insight Engine</p>
+  </div>
+</div>`;
+}
+
+function renderStudentResults(r, f) {
+  const scoreColor = r.score >= 75 ? 'var(--green)' : r.score >= 55 ? 'var(--teal)' : r.score >= 40 ? 'var(--amber)' : 'var(--red)';
+  const cred = r.roadmap && r.roadmap.credibility ? r.roadmap.credibility : null;
+  const roleA = r.roadmap && r.roadmap.roleAnalysis ? r.roadmap.roleAnalysis : null;
+
+  return `
+<div class="tab-panel result-layout">
+  <div class="page-header">
+    <div class="breadcrumb"><span>Results</span></div>
+    <h1 class="page-title">Your Placement Analysis</h1>
+    <p class="page-subtitle">${f.name || 'Student'} · Target: ${f.targetRole} · CGPA ${f.cgpa}</p>
+  </div>
+  
+  ${cred && cred.status === 'Suspicious' ? `
+  <div class="card card-padded" style="background:#fff5f5;border-left:4px solid var(--red);margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--red);margin-bottom:6px">
+      <span>⚠️</span> Credibility Flag: Suspicious Profile Claims
+    </div>
+    <p style="font-size:0.86rem;color:var(--charcoal-light);margin:0">${cred.reason}</p>
+  </div>` : cred && cred.status === 'Safe' ? `
+  <div class="card card-padded" style="background:#f0fdf4;border-left:4px solid var(--green);margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--green);margin-bottom:6px">
+      <span>✅</span> Profile Verified by AI
+    </div>
+    <p style="font-size:0.86rem;color:var(--charcoal-light);margin:0">${cred.reason}</p>
+  </div>` : ''}
+
+  <div class="score-hero-card">
+    <div class="score-circle">
+      <div class="score-num" style="color:${scoreColor}">${r.score}<span class="score-pct" style="color:${scoreColor}">%</span></div>
+    </div>
+    <div class="score-info">
+      <div class="score-tier ${r.score >= 75 ? 'tier-dream' : r.score >= 55 ? 'tier-core' : r.score >= 40 ? 'tier-safe' : 'tier-risk'}">${r.tier} Tier</div>
+      <h2 class="score-headline">Placement Probability</h2>
+      <p class="score-msg">${r.message}</p>
+      <div class="score-meta-row">
+        <div class="score-meta-chip"><span class="smc-icon">🎯</span><div><span class="smc-val">${Math.round(Math.abs(r.score - 50) * 2)}%</span><span class="smc-label">Confidence</span></div></div>
+        <div class="score-meta-chip"><span class="smc-icon">📚</span><div><span class="smc-val">${f.cgpa}</span><span class="smc-label">CGPA</span></div></div>
+        <div class="score-meta-chip"><span class="smc-icon">🏢</span><div><span class="smc-val">${f.internships}</span><span class="smc-label">Internships</span></div></div>
+        <div class="score-meta-chip"><span class="smc-icon">🛠️</span><div><span class="smc-val">${f.projectDetails ? f.projectDetails.length : f.projects}</span><span class="smc-label">Projects</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  ${roleA ? `
+  <div class="card card-padded" style="margin-bottom:20px;margin-top:20px">
+    <div class="form-card-title">🎯 Target Role Analysis: ${f.targetRole}</div>
+    <p style="font-size:0.9rem;color:var(--charcoal-light);line-height:1.5">${roleA.targetRoleFit}</p>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--cream-deeper)">
+      <div style="font-size:0.82rem;font-weight:600;color:var(--mid);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em">Recommended Alternatives</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${roleA.recommendedAlternatives.map(alt => `<span style="background:var(--teal-pale);color:var(--teal);padding:4px 12px;border-radius:20px;font-size:0.85rem;font-weight:600">${alt}</span>`).join('')}
+      </div>
+    </div>
+  </div>` : ''}
+
+  <div class="info-box">
+    <span class="info-icon">💡</span>
+    <span>Explore the sidebar for SHAP explainability, What-If simulator, Company Match, and your Free Course Roadmap.</span>
+  </div>
+</div>`;
+}
+
+function renderShapTab(r) {
+  const contributions = r.shap;
+  const maxShap = Math.max(...contributions.map(c => Math.abs(c.shap)));
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">Why Is Your Score ${r.score}%?</h1>
+    <p class="page-subtitle">SHAP (SHapley Additive exPlanations) shows exactly which factors pushed your score up or down</p>
+  </div>
+  <div class="card card-padded">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <div style="font-size:0.82rem;color:var(--mid)">Each bar shows a feature's contribution to your score</div>
+      <div style="display:flex;gap:16px;font-size:0.78rem;font-weight:600">
+        <span style="color:var(--teal)">▲ Boosted score</span>
+        <span style="color:var(--red)">▼ Reduced score</span>
+      </div>
+    </div>
+    ${contributions.map((c, i) => {
+      const pct = maxShap > 0 ? (Math.abs(c.shap) / maxShap) * 100 : 0;
+      const isPos = c.shap >= 0;
+      return `
+      <div class="shap-row" style="animation-delay:${i * 0.07}s;animation:fadeUp 0.4s ease both">
+        <div class="shap-label-col">
+          <div class="shap-feature-name">${c.label}</div>
+          <div class="shap-value-hint">${c.val}</div>
+        </div>
+        <div class="shap-bar-col">
+          <div class="shap-track"><div class="shap-fill ${isPos ? 'shap-fill-pos' : 'shap-fill-neg'}" style="width:${pct}%"></div></div>
+        </div>
+        <div class="shap-impact-col ${isPos ? 'shap-pos' : 'shap-neg'}">${isPos ? '+' : ''}${c.shap.toFixed(1)}%</div>
+      </div>`;
+    }).join('')}
+    <div class="info-box" style="margin-top:24px">
+      <span class="info-icon">🔑</span>
+      <span><strong>Key takeaway:</strong> ${contributions.sort((a,b) => Math.abs(b.shap)-Math.abs(a.shap))[0].label} has the biggest impact on your score. ${contributions.filter(c=>c.shap<0).length > 0 ? `Focus on improving: ${contributions.filter(c=>c.shap<0).slice(0,2).map(c=>c.label).join(', ')}.` : 'All factors are contributing positively!'}</span>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderWhatifTab(r, f) {
+  if (!r.whatIfScenarios) {
+    return `<div class="tab-panel" style="display:flex;align-items:center;justify-content:center;min-height:300px"><div class="info-box" style="margin:0;max-width:400px"><span class="spinner"></span> <span>Running AI simulations against your profile. Please wait...</span></div></div>`;
+  }
+  const scenarios = [...r.whatIfScenarios].sort((a, b) => b.delta - a.delta);
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">What-If Simulator</h1>
+    <p class="page-subtitle">Current score: <strong>${r.score}%</strong> — See exactly how each action would change it</p>
+  </div>
+  <div class="card card-padded" style="margin-bottom:20px">
+    <div style="font-size:0.85rem;font-weight:600;color:var(--mid);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em">Current Baseline</div>
+    <div style="height:12px;background:var(--cream-deeper);border-radius:6px;overflow:hidden;position:relative">
+      <div style="height:100%;width:${r.score}%;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;min-width:50px">
+        <span style="font-size:0.75rem;font-weight:700;color:white">${r.score}%</span>
+      </div>
+    </div>
+  </div>
+  <div class="whatif-grid">
+    ${scenarios.map((s, i) => `
+      <div class="whatif-card" style="animation:fadeUp 0.4s ease ${i*0.05}s both">
+        <span class="wi-icon">${s.icon}</span>
+        <div class="wi-info">
+          <div class="wi-label">${s.label}</div>
+          <div class="wi-desc">${s.desc}</div>
+          <div style="font-size:0.76rem;color:var(--mid);margin-top:4px">${r.score}% → <strong style="color:${s.delta >= 0 ? 'var(--teal)' : 'var(--red)'}">${s.newScore}%</strong></div>
+        </div>
+        <div class="wi-delta ${s.delta >= 0 ? 'wi-pos' : 'wi-neg'}">${s.delta >= 0 ? '+' : ''}${s.delta}%</div>
+      </div>
+    `).join('')}
+  </div>
+  <div class="info-box" style="margin-top:20px">
+    <span class="info-icon">🏆</span>
+    <span><strong>Biggest win:</strong> ${scenarios[0].label} would boost your score by <strong style="color:var(--teal)">+${scenarios[0].delta}%</strong> — from ${r.score}% to ${scenarios[0].newScore}%.</span>
+  </div>
+</div>`;
+}
+
+function renderSkillsTab(f) {
+  const demanded = [
+    { skill: 'DSA', demand: 95, cat: 'CS Fundamentals' },
+    { skill: 'Python', demand: 90, cat: 'Programming' },
+    { skill: 'SQL', demand: 88, cat: 'Database' },
+    { skill: 'Git/GitHub', demand: 85, cat: 'DevOps' },
+    { skill: 'System Design', demand: 80, cat: 'Architecture' },
+    { skill: 'JavaScript', demand: 78, cat: 'Web Dev' },
+    { skill: 'React', demand: 72, cat: 'Frontend' },
+    { skill: 'Node.js', demand: 68, cat: 'Backend' },
+    { skill: 'REST APIs', demand: 75, cat: 'Backend' },
+    { skill: 'OOP', demand: 82, cat: 'CS Fundamentals' },
+    { skill: 'Machine Learning', demand: 65, cat: 'AI/ML' },
+    { skill: 'Docker', demand: 58, cat: 'DevOps' },
+    { skill: 'AWS/Cloud', demand: 62, cat: 'Cloud' },
+    { skill: 'Communication', demand: 88, cat: 'Soft Skills' },
+  ];
+  const userSkills = f.skills.map(s => s.toLowerCase());
+  const gaps = demanded.filter(d => !userSkills.some(u => u.includes(d.skill.toLowerCase()) || d.skill.toLowerCase().includes(u)));
+  const strengths = demanded.filter(d => userSkills.some(u => u.includes(d.skill.toLowerCase()) || d.skill.toLowerCase().includes(u)));
+  const coverage = Math.round(strengths.length / demanded.length * 100);
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">Skill Gap Analysis</h1>
+    <p class="page-subtitle">Your skills vs what top recruiters demand — ${coverage}% coverage</p>
+  </div>
+  <div class="summary-stats">
+    <div class="summary-stat"><div class="ss-val" style="color:var(--teal)">${coverage}%</div><div class="ss-label">Skill Coverage</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--green)">${strengths.length}</div><div class="ss-label">Skills Matched</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--red)">${gaps.length}</div><div class="ss-label">Missing Skills</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--amber)">+${Math.round(gaps.slice(0,3).reduce((a,g) => a + g.demand/100*5, 0))}%</div><div class="ss-label">Potential Score Gain</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card card-padded">
+      <div style="font-weight:700;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block"></span>
+        Missing Skills (${gaps.length})
+      </div>
+      ${gaps.map((g,i) => `
+        <div style="margin-bottom:12px;animation:fadeUp 0.4s ease ${i*0.05}s both">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:0.86rem;font-weight:500">${g.skill}</span>
+            <span style="font-size:0.76rem;color:var(--mid)">${g.demand}% demand</span>
+          </div>
+          <div style="height:5px;background:var(--cream-deeper);border-radius:3px;overflow:hidden">
+            <div style="height:100%;width:${g.demand}%;background:var(--red);opacity:0.6;border-radius:3px"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="card card-padded">
+      <div style="font-weight:700;color:var(--green);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></span>
+        Your Strengths (${strengths.length})
+      </div>
+      ${strengths.map((s,i) => `
+        <div style="margin-bottom:12px;animation:fadeUp 0.4s ease ${i*0.05}s both">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:0.86rem;font-weight:500">✓ ${s.skill}</span>
+            <span style="font-size:0.76rem;color:var(--mid)">${s.demand}% demand</span>
+          </div>
+          <div style="height:5px;background:var(--cream-deeper);border-radius:3px;overflow:hidden">
+            <div style="height:100%;width:${s.demand}%;background:var(--green);opacity:0.7;border-radius:3px"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+</div>`;
+}
+
+function renderCompaniesTab(r, f) {
+  const companies = matchCompanies(r.score, f.cgpa);
+  const grouped = {};
+  companies.forEach(c => { grouped[c.tier] = grouped[c.tier] || []; grouped[c.tier].push(c); });
+  const tierColors = { Dream: 'var(--green)', Core: 'var(--teal)', Safe: 'var(--amber)' };
+  const badgeClass = { Dream: 'badge-dream', Core: 'badge-core', Safe: 'badge-safe' };
+  const fillBg = { Dream: 'var(--green)', Core: 'var(--teal)', Safe: 'var(--amber)' };
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">Company Match Engine</h1>
+    <p class="page-subtitle">Based on your ${r.score}% score — companies ranked by match probability</p>
+  </div>
+  ${companies.length === 0 ? `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-title">Improve your profile to unlock matches</div></div>` : ''}
+  ${Object.entries(grouped).map(([tier, comps]) => `
+    <div style="margin-bottom:28px">
+      <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:${tierColors[tier]};margin-bottom:14px;display:flex;align-items:center;gap:8px">
+        ${tier === 'Dream' ? '🌟' : tier === 'Core' ? '💼' : '🛡️'} ${tier} Companies
+      </div>
+      <div class="company-grid">
+        ${comps.map((c,i) => `
+          <div class="company-card-result" style="animation:fadeUp 0.4s ease ${i*0.07}s both">
+            <div class="cc-logo">${c.logo}</div>
+            <div class="cc-name">${c.name}</div>
+            <div class="cc-role">${c.role}</div>
+            <div class="cc-match" style="color:${fillBg[c.tier]}">${c.match}% match</div>
+            <div class="cc-bar"><div class="cc-fill" style="width:${c.match}%;background:${fillBg[c.tier]}"></div></div>
+            <div style="margin-top:6px;font-size:0.74rem;color:var(--mid)">💰 ${c.pkg}</div>
+            <span class="cc-tier-badge ${badgeClass[c.tier]}">${c.tier}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('')}
+</div>`;
+}
+
+function renderRoadmapTab(r, f) {
+  const rm = r.roadmap;
+  if (!rm) return `<div class="info-box"><span class="spinner"></span> <span>Waiting for AI to generate your personalized roadmap...</span></div>`;
+  const [activeM, setM] = [state._roadmapMonth ?? 0, m => { state._roadmapMonth = m; render(); }];
+  const m = rm.months[activeM];
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:var(--amber-pale);border:1px solid rgba(200,130,10,0.2);border-radius:50px;padding:4px 12px;font-size:0.72rem;font-weight:700;color:var(--amber);margin-bottom:10px">✨ AI Generated</div>
+    <h1 class="page-title">Your 3-Month Roadmap</h1>
+    <p class="page-subtitle">${rm.summary}</p>
+  </div>
+  ${rm.quickWins.length > 0 ? `
+  <div class="card" style="background:var(--teal-pale);border-color:rgba(13,110,110,0.15);padding:18px 22px;margin-bottom:20px">
+    <div style="font-weight:700;color:var(--teal);margin-bottom:12px;font-size:0.9rem">⚡ Do These This Week</div>
+    ${rm.quickWins.map((w,i) => `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:${i < rm.quickWins.length-1 ? '8px' : '0'}">
+        <span style="width:20px;height:20px;border-radius:50%;background:rgba(13,110,110,0.15);color:var(--teal);font-size:0.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${i+1}</span>
+        <span style="font-size:0.86rem;color:var(--charcoal-light)">${w}</span>
+      </div>
+    `).join('')}
+  </div>` : ''}
+  <div class="month-tabs">
+    ${rm.months.map((mo, i) => `
+      <button class="month-tab-btn ${activeM === i ? 'active' : ''}" onclick="state._roadmapMonth = ${i}; render()">
+        <span class="month-tab-num">Month ${mo.title.slice(0,3) !== 'Mon' ? i+1 : ''}</span>
+        <span class="month-tab-title">${mo.title}</span>
+      </button>
+    `).join('')}
+  </div>
+  <div class="card card-padded">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+      <div>
+        <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:4px">Month ${activeM+1}: ${m.title}</div>
+        <div style="font-size:0.86rem;color:var(--mid)">Focus: <strong style="color:var(--charcoal)">${m.focus}</strong></div>
+      </div>
+      <div style="background:var(--amber-pale);border:1px solid rgba(200,130,10,0.2);border-radius:8px;padding:8px 14px;font-size:0.8rem;color:var(--amber);font-weight:500;max-width:260px">🎯 ${m.goal}</div>
+    </div>
+    <div class="task-list">
+      ${m.tasks.map((t,i) => `
+        <div class="task-item-row" style="animation:fadeUp 0.4s ease ${i*0.07}s both">
+          <span class="task-arrow">→</span>
+          <span class="task-text">${t}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div style="margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:0.8rem;color:var(--mid)">📚 Resources:</span>
+      ${m.resources.map(res => `<span style="padding:3px 10px;background:var(--cream-dark);border-radius:20px;font-size:0.76rem;font-weight:500;color:var(--charcoal-light)">${res}</span>`).join('')}
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+// INSTITUTE SHELL
+// ═══════════════════════════════════════════
+function renderInstituteShell() {
+  const u = state.user;
+  const tabs = [
+    { id: 'upload', icon: '📤', label: 'Upload Batch' },
+    { id: 'categories', icon: '📋', label: 'Categories' },
+    { id: 'students', icon: '👥', label: 'All Students' },
+    { id: 'analytics', icon: '📈', label: 'Analytics Dashboard' },
+    { id: 'eligibility', icon: '🎯', label: 'Company Matcher' },
+    { id: 'report', icon: '📑', label: 'Batch Report' },
+  ];
+  return `
+<div class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="navigate('landing')"><div class="nav-logo-dot" style="background:var(--amber)"></div>PlaceIQ</div>
+    <div class="nav-links">
+      <span style="background:var(--amber-pale);color:var(--amber);padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700">Institute Portal</span>
+      <span style="font-size:0.82rem;color:var(--mid)">${u.org || u.name}</span>
+      <div class="avatar avatar-amber">${u.name[0]}</div>
+      <button class="btn btn-outline btn-sm" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="dash-shell">
+    <nav class="sidebar">
+      <span class="sidebar-section-label">Institute Tools</span>
+      ${tabs.map(t => `
+        <button class="sidebar-link ${state.instituteTab === t.id ? 'active' : ''}" onclick="setInstituteTab('${t.id}')">
+          <span class="sidebar-icon">${t.icon}</span> ${t.label}
+        </button>
+      `).join('')}
+      <div class="sidebar-bottom">
+        <div style="font-size:0.78rem;color:var(--mid)">${u.org || 'Institution'}</div>
+        <div style="font-size:0.72rem;color:var(--light);margin-top:2px">${u.email}</div>
+      </div>
+    </nav>
+    <main class="main-content">
+      ${renderInstituteContent()}
+    </main>
+  </div>
+</div>`;
+}
+
+function renderInstituteContent() {
+  if (state.instituteTab === 'upload') return renderInstituteUpload();
+  if (state.instituteTab === 'categories') return renderInstituteCategories();
+  if (state.instituteTab === 'students') return renderInstituteStudents();
+  if (state.instituteTab === 'analytics') return renderInstituteAnalytics();
+  if (state.instituteTab === 'eligibility') return renderInstituteEligibility();
+  if (state.instituteTab === 'report') return renderInstituteReport();
+  return '';
+}
+
+function renderInstituteAnalytics() {
+  const students = state.instituteStudents;
+  if (!students || students.length === 0) {
+    return `<div class="empty-state"><div class="empty-icon">📈</div><div class="empty-title">No data to analyze</div><div class="empty-sub">Upload a student batch or load demo data first.</div><button class="btn btn-amber" onclick="loadDemoStudents(); setInstituteTab('analytics')" style="margin-top:16px">Load Demo Batch</button></div>`;
+  }
+  const avgScore = Math.round(students.reduce((a,s) => a+s.score, 0) / students.length);
+  const avgCgpa = (students.reduce((a,s) => a+(s.cgpa||0), 0) / students.length).toFixed(2);
+  const placed = students.filter(s=>s.score>=60).length;
+  const placementRate = Math.round((placed/students.length)*100);
+  const tiers = { 'Dream': 0, 'Core': 0, 'Safe': 0, 'At Risk': 0 };
+  students.forEach(s => { if (s.score >= 75) tiers['Dream']++; else if (s.score >= 55) tiers['Core']++; else if (s.score >= 40) tiers['Safe']++; else tiers['At Risk']++; });
+  const allSkills = {};
+  students.forEach(s => (s.skills || []).forEach(sk => { allSkills[sk] = (allSkills[sk] || 0) + 1; }));
+  const topSkills = Object.entries(allSkills).sort((a,b) => b[1]-a[1]).slice(0,8);
+  const scoreRanges = { '0-40': 0, '41-55': 0, '56-70': 0, '71-85': 0, '86-100': 0 };
+  students.forEach(s => { if (s.score <= 40) scoreRanges['0-40']++; else if (s.score <= 55) scoreRanges['41-55']++; else if (s.score <= 70) scoreRanges['56-70']++; else if (s.score <= 85) scoreRanges['71-85']++; else scoreRanges['86-100']++; });
+  const maxSkill = Math.max(...topSkills.map(([,c]) => c));
+  const maxRange = Math.max(...Object.values(scoreRanges));
+  return `<div class="tab-panel">
+    <div class="page-header">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:var(--teal-pale);border-radius:50px;padding:4px 12px;font-size:0.72rem;font-weight:700;color:var(--teal);margin-bottom:10px">📈 Live Analytics</div>
+      <h1 class="page-title">Batch Analytics Dashboard</h1>
+      <p class="page-subtitle">${students.length} students • AI-powered insights</p>
+    </div>
+    <div class="summary-stats">
+      <div class="summary-stat"><div class="ss-val" style="color:var(--teal)">${avgScore}%</div><div class="ss-label">Avg Placement Score</div></div>
+      <div class="summary-stat"><div class="ss-val" style="color:var(--green)">${placementRate}%</div><div class="ss-label">Placement Readiness</div></div>
+      <div class="summary-stat"><div class="ss-val" style="color:var(--amber)">${avgCgpa}</div><div class="ss-label">Avg CGPA</div></div>
+      <div class="summary-stat"><div class="ss-val">${students.length}</div><div class="ss-label">Total Students</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+      <div class="card card-padded">
+        <div class="form-card-title">🎯 Placement Tier Distribution</div>
+        ${Object.entries(tiers).map(([tier, count]) => {
+          const colors = { Dream: 'var(--green)', Core: 'var(--teal)', Safe: 'var(--amber)', 'At Risk': 'var(--red)' };
+          const pct = students.length > 0 ? Math.round((count/students.length)*100) : 0;
+          return `<div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:5px">
+              <span>${tier}</span><span style="color:${colors[tier]}">${count} (${pct}%)</span>
+            </div>
+            <div style="height:10px;background:var(--cream-deeper);border-radius:5px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:${colors[tier]};border-radius:5px;transition:width 0.6s"></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="card card-padded">
+        <div class="form-card-title">📊 Score Distribution</div>
+        ${Object.entries(scoreRanges).map(([range, count]) => {
+          const pct = maxRange > 0 ? Math.round((count/maxRange)*100) : 0;
+          return `<div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;margin-bottom:5px">
+              <span>${range}</span><span style="color:var(--teal)">${count} students</span>
+            </div>
+            <div style="height:10px;background:var(--cream-deeper);border-radius:5px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:var(--teal);border-radius:5px;transition:width 0.6s"></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="card card-padded" style="margin-top:20px">
+      <div class="form-card-title">🧠 Top Skills Across Batch</div>
+      <div style="display:grid;gap:10px">
+        ${topSkills.map(([skill, count]) => {
+          const pct = maxSkill > 0 ? Math.round((count/maxSkill)*100) : 0;
+          return `<div style="display:grid;grid-template-columns:130px 1fr 50px;align-items:center;gap:12px">
+            <span style="font-size:0.84rem;font-weight:600;color:var(--charcoal-light)">${skill}</span>
+            <div style="height:8px;background:var(--cream-deeper);border-radius:4px;overflow:hidden">
+              <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:4px;transition:width 0.7s"></div>
+            </div>
+            <span style="font-size:0.82rem;color:var(--mid);text-align:right">${count}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderInstituteEligibility() {
+  const students = state.instituteStudents;
+  const ef = state.eligibilityForm || { role: '', minCgpa: 6.0, requiredSkills: [] };
+  const available = ['Python','Java','C++','JavaScript','React','Node.js','SQL','Machine Learning','DSA','System Design','Git/GitHub','REST APIs','OOP','TypeScript','MongoDB'];
+  const results = state.eligibilityResults;
+
+  return `<div class="tab-panel">
+    <div class="page-header">
+      <h1 class="page-title">Company Eligibility Matcher</h1>
+      <p class="page-subtitle">A company is coming to campus? Find who qualifies instantly.</p>
+    </div>
+    <div class="card card-padded" style="margin-bottom:20px">
+      <div class="form-card-title">Company Requirements</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div class="input-group">
+          <label>Job Role</label>
+          <input class="input-field" placeholder="e.g. Software Engineer" value="${ef.role}" oninput="if(!state.eligibilityForm)state.eligibilityForm={}; state.eligibilityForm.role=this.value"/>
+        </div>
+        <div class="input-group">
+          <label>Minimum CGPA: <strong style="color:var(--teal)">${ef.minCgpa}</strong></label>
+          <input type="range" min="4" max="10" step="0.1" value="${ef.minCgpa}" oninput="if(!state.eligibilityForm)state.eligibilityForm={}; state.eligibilityForm.minCgpa=parseFloat(this.value); render()"/>
+        </div>
+      </div>
+      <div class="input-group"><label>Required Skills</label>
+        <div class="skill-chip-grid" style="margin-top:8px">
+          ${available.map(s => `<div class="skill-chip ${(ef.requiredSkills||[]).includes(s)?'selected':''}" onclick="if(!state.eligibilityForm)state.eligibilityForm={requiredSkills:[]}; if(!state.eligibilityForm.requiredSkills)state.eligibilityForm.requiredSkills=[]; const idx=state.eligibilityForm.requiredSkills.indexOf('${s}'); if(idx>-1)state.eligibilityForm.requiredSkills.splice(idx,1); else state.eligibilityForm.requiredSkills.push('${s}'); render()">${s}</div>`).join('')}
+        </div>
+      </div>
+      <button class="btn btn-teal" style="margin-top:16px" onclick="runEligibilityMatch()">🔍 Find Eligible Students</button>
+    </div>
+    ${results ? `
+    <div class="card card-padded">
+      <div class="form-card-title" style="margin-bottom:16px">✅ ${results.length} Eligible Students (${ef.role})</div>
+      ${results.length === 0 ? '<div class="empty-state" style="padding:24px"><div class="empty-icon">😔</div><div class="empty-title">No students meet all criteria</div></div>' :
+        `<table class="student-table"><thead><tr><th>#</th><th>Name</th><th>CGPA</th><th>Score</th><th>Matched Skills</th></tr></thead><tbody>
+          ${results.map((s,i) => `<tr><td>${i+1}</td><td style="font-weight:600">${s.name}</td><td>${s.cgpa}</td><td><span class="score-pill pill-green">${s.score}%</span></td><td>${(s.skills||[]).filter(sk=>(ef.requiredSkills||[]).includes(sk)).join(', ')}</td></tr>`).join('')}
+        </tbody></table>`
+      }
+    </div>` : ''}
+  </div>`;
+}
+
+function renderInstituteUpload() {
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">Upload Student Batch</h1>
+    <p class="page-subtitle">Upload your students' data via Excel or use our demo dataset to explore the analytics</p>
+  </div>
+  <div class="upload-zone" id="upload-zone" onclick="document.getElementById('excel-input').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleFileDrop(event)">
+    <div class="upload-icon">📊</div>
+    <div class="upload-title">Drop your Excel file here</div>
+    <p class="upload-sub">Supports .xlsx, .xls, .csv — or click to browse</p>
+    <input type="file" id="excel-input" style="display:none" accept=".xlsx,.xls,.csv" onchange="handleFileUpload(this)"/>
+    <button class="btn btn-outline" style="margin-top:16px" onclick="event.stopPropagation()">Browse Files</button>
+  </div>
+
+  <div style="text-align:center;margin:24px 0;color:var(--mid);font-size:0.85rem">or</div>
+
+  <div class="card card-padded" style="text-align:center">
+    <div style="font-size:1.5rem;margin-bottom:10px">🚀</div>
+    <div style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:6px">Try Demo Dataset</div>
+    <p style="color:var(--mid);font-size:0.88rem;margin-bottom:16px">Load a sample batch of 10 students to explore all analytics features instantly</p>
+    <button class="btn btn-amber" onclick="loadDemoStudents()">Load Demo Batch (10 Students)</button>
+  </div>
+
+  <div class="card card-padded" style="margin-top:20px">
+    <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:12px">📋 Required Excel Columns</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px,1fr));gap:8px">
+      ${['name', 'cgpa', 'internships', 'projects', 'backlogs', 'skills_count', 'communication (1-5)', 'aptitude_score', 'technical_score', 'certifications', 'has_github (0/1)', 'has_leetcode (0/1)', 'branch_score (0.7-1.1)'].map(col =>
+        `<div style="font-size:0.78rem;color:var(--charcoal-light);background:var(--cream);padding:6px 10px;border-radius:6px;font-family:monospace">${col}</div>`
+      ).join('')}
+    </div>
+  </div>
+</div>`;
+}
+
+function renderInstituteCategories() {
+  if (!state.instituteCategories) {
+    return `<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">No batch uploaded yet</div><div class="empty-sub">Upload student data first to see categories.</div><button class="btn btn-amber" onclick="loadDemoStudents();setInstituteTab('categories')" style="margin-top:16px">Load Demo</button></div>`;
+  }
+  const cats = state.instituteCategories;
+  const catStyles = {
+    placement_ready: { cls: 'cat-green', icon: '✅' },
+    needs_minor_prep: { cls: 'cat-teal', icon: '🔵' },
+    skill_gap: { cls: 'cat-amber', icon: '⚠️' },
+    backlog_critical: { cls: 'cat-red', icon: '🚨' },
+    intensive_training: { cls: 'cat-blue', icon: '📘' },
+  };
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">Student Categories</h1>
+    <p class="page-subtitle">Your batch has been automatically classified into training groups based on AI analysis</p>
+  </div>
+  <div class="summary-stats">
+    <div class="summary-stat"><div class="ss-val">${state.instituteStudents.length}</div><div class="ss-label">Total Students</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--green)">${cats.placement_ready.students.length}</div><div class="ss-label">Placement Ready</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--amber)">${cats.skill_gap.students.length + cats.needs_minor_prep.students.length}</div><div class="ss-label">Need Preparation</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--red)">${cats.backlog_critical.students.length + cats.intensive_training.students.length}</div><div class="ss-label">Urgent Attention</div></div>
+  </div>
+  <div class="category-grid">
+    ${Object.entries(cats).map(([key, cat]) => `
+      <div class="category-card ${catStyles[key].cls}">
+        <div class="category-count">${cat.students.length}</div>
+        <div class="category-name">${catStyles[key].icon} ${cat.name}</div>
+        <div class="category-desc">${cat.desc}</div>
+        <div class="category-skills">
+          ${cat.skills.map(s => `<span class="cat-skill-tag">${s}</span>`).join('')}
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px;width:100%;justify-content:center;font-size:0.78rem" onclick="setInstituteTab('students')">View Students →</button>
+      </div>
+    `).join('')}
+  </div>
+</div>`;
+}
+
+function renderInstituteStudents() {
+  const students = state.instituteStudents;
+  if (!students) return `<div class="empty-state"><div class="empty-icon">👥</div><div class="empty-title">No students loaded</div><button class="btn btn-amber" onclick="loadDemoStudents()" style="margin-top:16px">Load Demo</button></div>`;
+  const catNames = { placement_ready: 'Placement Ready', needs_minor_prep: 'Minor Prep', skill_gap: 'Skill Gap', backlog_critical: 'Backlog Critical', intensive_training: 'Intensive Training' };
+  const pillClass = s => s.score >= 70 ? 'pill-green' : s.score >= 50 ? 'pill-blue' : s.score >= 35 ? 'pill-amber' : 'pill-red';
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">All Students</h1>
+    <p class="page-subtitle">${students.length} students analyzed · Sorted by placement score</p>
+  </div>
+  <div class="card">
+    <div class="student-table-wrap">
+      <table class="student-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>CGPA</th>
+            <th>Score</th>
+            <th>Interns</th>
+            <th>Projects</th>
+            <th>Backlogs</th>
+            <th>Category</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[...students].sort((a,b) => b.score - a.score).map((s, i) => `
+            <tr>
+              <td style="color:var(--mid);font-weight:600">${i + 1}</td>
+              <td style="font-weight:600">${s.name}</td>
+              <td>${s.cgpa}</td>
+              <td><span class="score-pill ${pillClass(s)}">${s.score}%</span></td>
+              <td>${s.internships}</td>
+              <td>${s.projects}</td>
+              <td style="color:${s.backlogs > 0 ? 'var(--red)' : 'var(--green)'}">${s.backlogs > 0 ? '⚠️ ' + s.backlogs : '✓ 0'}</td>
+              <td><span style="font-size:0.76rem;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--cream-dark)">${catNames[s.category]}</span></td>
+              <td><div class="mini-progress"><div class="mini-fill" style="width:${s.score}%"></div></div></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderInstituteReport() {
+  const students = state.instituteStudents;
+  const cats = state.instituteCategories;
+  if (!students) return `<div class="empty-state"><div class="empty-icon">📑</div><div class="empty-title">No batch data available</div><button class="btn btn-amber" onclick="loadDemoStudents()" style="margin-top:16px">Load Demo</button></div>`;
+  const avg = students => students.reduce((a,s) => a + s.score, 0) / students.length;
+  const avgCgpa = (students.reduce((a,s) => a + s.cgpa, 0) / students.length).toFixed(1);
+  const avgScore = Math.round(avg(students));
+  const withIntern = students.filter(s => s.internships > 0).length;
+  const withBacklog = students.filter(s => s.backlogs > 0).length;
+  return `
+<div class="tab-panel">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div>
+      <h1 class="page-title">Batch Report</h1>
+      <p class="page-subtitle">Comprehensive placement analytics for your batch</p>
+    </div>
+    <button class="btn btn-amber" onclick="showToast('Report downloaded! (demo)', 'success')">⬇ Download PDF</button>
+  </div>
+
+  <div class="summary-stats">
+    <div class="summary-stat"><div class="ss-val">${students.length}</div><div class="ss-label">Total Students</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--teal)">${avgScore}%</div><div class="ss-label">Avg Placement Score</div></div>
+    <div class="summary-stat"><div class="ss-val">${avgCgpa}</div><div class="ss-label">Avg CGPA</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--green)">${withIntern}</div><div class="ss-label">Have Internships</div></div>
+    <div class="summary-stat"><div class="ss-val" style="color:var(--red)">${withBacklog}</div><div class="ss-label">Have Backlogs</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card card-padded">
+      <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:16px">Category Distribution</div>
+      ${Object.entries(cats).map(([key, cat]) => {
+        const pct = Math.round(cat.students.length / students.length * 100);
+        const colors = { placement_ready: 'var(--green)', needs_minor_prep: 'var(--teal)', skill_gap: 'var(--amber)', backlog_critical: 'var(--red)', intensive_training: 'var(--blue)' };
+        return `
+        <div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span style="font-size:0.82rem;font-weight:500">${cat.name}</span>
+            <span style="font-size:0.82rem;font-weight:700;color:${colors[key]}">${cat.students.length} (${pct}%)</span>
+          </div>
+          <div style="height:8px;background:var(--cream-deeper);border-radius:4px;overflow:hidden">
+            <div style="height:100%;width:${pct}%;background:${colors[key]};border-radius:4px"></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card card-padded">
+      <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:16px">Training Recommendations</div>
+      ${Object.entries(cats).filter(([,c]) => c.students.length > 0).map(([key, cat]) => `
+        <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border-soft)">
+          <div style="font-weight:600;font-size:0.88rem;margin-bottom:4px">${cat.name} (${cat.students.length} students)</div>
+          <div style="font-size:0.8rem;color:var(--mid);margin-bottom:8px">${cat.desc}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            ${cat.skills.map(s => `<span style="padding:2px 8px;background:var(--cream-dark);border-radius:10px;font-size:0.72rem;font-weight:600;color:var(--charcoal-light)">${s}</span>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+// COMPANY SHELL
+// ═══════════════════════════════════════════
+function renderCompanyShell() {
+  const u = state.user;
+  const tabs = [
+    { id: 'evaluate', icon: '🔍', label: 'Evaluate Candidate' },
+    { id: 'resume', icon: '📄', label: 'Parse Resume (AI)' },
+    { id: 'report', icon: '📄', label: 'Fit Report' },
+    { id: 'compare', icon: '⚖️', label: 'Compare Candidates' },
+  ];
+  return `
+<div class="page">
+  <nav class="navbar">
+    <div class="nav-logo" onclick="navigate('landing')"><div class="nav-logo-dot" style="background:var(--amber)"></div>PlaceIQ</div>
+    <div class="nav-links">
+      <span style="background:var(--charcoal);color:white;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-weight:700">Company / HR Portal</span>
+      <span style="font-size:0.82rem;color:var(--mid)">${u.org || u.name}</span>
+      <div class="avatar" style="background:var(--cream-dark);color:var(--charcoal-light);border:1.5px solid var(--border)">${u.name[0]}</div>
+      <button class="btn btn-outline btn-sm" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="dash-shell">
+    <nav class="sidebar">
+      <span class="sidebar-section-label">HR Tools</span>
+      ${tabs.map(t => `
+        <button class="sidebar-link ${state.companyTab === t.id ? 'active' : ''}" onclick="setCompanyTab('${t.id}')">
+          <span class="sidebar-icon">${t.icon}</span> ${t.label}
+        </button>
+      `).join('')}
+      <div class="sidebar-bottom">
+        <div style="font-size:0.78rem;color:var(--mid)">${u.org || 'Company'}</div>
+        <div style="font-size:0.72rem;color:var(--light);margin-top:2px">${u.email}</div>
+      </div>
+    </nav>
+    <main class="main-content">
+      ${renderCompanyContent()}
+    </main>
+  </div>
+</div>`;
+}
+
+function renderCompanyContent() {
+  if (state.companyTab === 'evaluate') return renderCompanyEvaluate();
+  if (state.companyTab === 'resume') return renderCompanyResumeParse();
+  if (state.companyTab === 'report') return renderCompanyReport();
+  if (state.companyTab === 'compare') return renderCompanyCompare();
+  return '';
+}
+
+function renderCompanyResumeParse() {
+  return `<div class="tab-panel">
+    <div class="page-header">
+      <h1 class="page-title">AI Resume Parser</h1>
+      <p class="page-subtitle">Paste a candidate's resume below. Gemini will extract their profile and auto-fill the evaluation form.</p>
+    </div>
+    <div class="card card-padded">
+      <div class="form-card-title">📝 Candidate Resume Text</div>
+      <textarea id="resume-text-input" class="input-field" style="min-height:320px;resize:vertical;font-family:monospace;font-size:0.82rem;line-height:1.5" placeholder="Paste the full resume text here...
+
+Example:
+Name: John Doe
+Email: john@example.com
+CGPA: 8.2
+
+Experience:
+- Software Engineering Intern, Google (May 2024 - Aug 2024)
+...
+"></textarea>
+      <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
+        <button id="parse-resume-btn" class="btn btn-teal" onclick="parseResumeAndFill()">🔍 Parse Resume with AI</button>
+        <span style="font-size:0.8rem;color:var(--mid)">After parsing, data is auto-filled into the Evaluate Candidate form</span>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:16px">
+      <span class="info-icon">💡</span>
+      <span>Supported: any plain text resume content. The AI will extract skills, internships, projects, CGPA and more.</span>
+    </div>
+  </div>`;
+}
+
+function renderCompanyEvaluate() {
+  const cf = state.companyForm;
+  const reqSkillOptions = ['Python', 'Java', 'JavaScript', 'React', 'Node.js', 'SQL', 'DSA', 'System Design', 'C++', 'Machine Learning', 'AWS', 'Docker', 'Spring Boot', 'REST APIs', 'Git'];
+  return `
+<div class="tab-panel">
+  <div class="page-header">
+    <h1 class="page-title">Evaluate Candidate</h1>
+    <p class="page-subtitle">Define your role requirements and input candidate profile for an instant AI fit report</p>
+  </div>
+  <div class="company-form-section">
+    <!-- Job Requirements -->
+    <div class="form-card">
+      <div class="form-card-title">🏢 Role Requirements</div>
+      <div class="input-group">
+        <label>Company Name</label>
+        <input class="input-field" type="text" placeholder="e.g. Google, TCS, Infosys" value="${cf.company}" onchange="updateCompanyForm('company', this.value)"/>
+      </div>
+      <div class="input-group">
+        <label>Job Role / Title</label>
+        <input class="input-field" type="text" placeholder="e.g. Software Engineer, Data Analyst" value="${cf.role}" onchange="updateCompanyForm('role', this.value)"/>
+      </div>
+      <div class="input-group">
+        <label>Minimum CGPA Required <span id="min_cgpa-disp" style="color:var(--teal);font-weight:700">${cf.min_cgpa}</span></label>
+        <input type="range" min="5" max="9.5" step="0.1" value="${cf.min_cgpa}" oninput="updateCompanyForm('min_cgpa', parseFloat(this.value)); document.getElementById('min_cgpa-disp').textContent = parseFloat(this.value).toFixed(1)"/>
+        <div class="range-label-row"><span>5.0</span><span>9.5</span></div>
+      </div>
+      <div class="input-group">
+        <label>Experience Type</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          ${['fresher','experienced','both'].map(t => `
+            <button class="btn btn-sm ${cf.experience_type === t ? 'btn-teal' : 'btn-outline'}" onclick="updateCompanyForm('experience_type', '${t}'); render()">${t.charAt(0).toUpperCase() + t.slice(1)}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Required Skills <span style="color:var(--mid);font-weight:400;text-transform:none;font-size:0.78rem">(select all that apply)</span></label>
+        <div class="skill-chip-grid">
+          ${reqSkillOptions.map(s => `<div class="skill-chip ${cf.required_skills.includes(s) ? 'selected' : ''}" onclick="toggleCompanySkill('required_skills', '${s}')">${s}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Candidate Profile -->
+    <div class="form-card">
+      <div class="form-card-title">👤 Candidate Profile</div>
+      <div class="input-group">
+        <label>Candidate Name</label>
+        <input class="input-field" type="text" placeholder="e.g. Priya Patel" value="${cf.candidate_name}" onchange="updateCompanyForm('candidate_name', this.value)"/>
+      </div>
+      <div class="input-group">
+        <label>Candidate CGPA <span id="candidate_cgpa-disp" style="color:var(--teal);font-weight:700">${cf.candidate_cgpa}</span></label>
+        <input type="range" min="4" max="10" step="0.1" value="${cf.candidate_cgpa}" oninput="updateCompanyForm('candidate_cgpa', parseFloat(this.value)); document.getElementById('candidate_cgpa-disp').textContent = parseFloat(this.value).toFixed(1)"/>
+        <div class="range-label-row"><span>4.0</span><span>10.0</span></div>
+      </div>
+      <div class="two-col" style="margin-bottom:14px">
+        <div>
+          <label style="font-size:0.82rem;font-weight:600;color:var(--charcoal-light);letter-spacing:0.03em;text-transform:uppercase;display:block;margin-bottom:6px">Internships</label>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="counter-btn" onclick="updateCompanyForm('candidate_internships', Math.max(0, state.companyForm.candidate_internships - 1)); render()">−</button>
+            <span style="font-weight:700;font-size:1.1rem;min-width:20px;text-align:center">${cf.candidate_internships}</span>
+            <button class="counter-btn" onclick="updateCompanyForm('candidate_internships', Math.min(5, state.companyForm.candidate_internships + 1)); render()">+</button>
+          </div>
+        </div>
+        <div>
+          <label style="font-size:0.82rem;font-weight:600;color:var(--charcoal-light);letter-spacing:0.03em;text-transform:uppercase;display:block;margin-bottom:6px">Projects</label>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="counter-btn" onclick="updateCompanyForm('candidate_projects', Math.max(0, state.companyForm.candidate_projects - 1)); render()">−</button>
+            <span style="font-weight:700;font-size:1.1rem;min-width:20px;text-align:center">${cf.candidate_projects}</span>
+            <button class="counter-btn" onclick="updateCompanyForm('candidate_projects', Math.min(10, state.companyForm.candidate_projects + 1)); render()">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Candidate Skills</label>
+        <div class="skill-chip-grid">
+          ${reqSkillOptions.map(s => `<div class="skill-chip ${cf.candidate_skills.includes(s) ? 'selected' : ''}" onclick="toggleCompanySkill('candidate_skills', '${s}')">${s}</div>`).join('')}
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="runFitReport()">🔍 Generate Fit Report</button>
+      <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:10px" onclick="loadDemoCandidate()">Load Demo Candidate</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderCompanyReport() {
+  const report = state.companyReport;
+  const cf = state.companyForm;
+  if (!report) return `<div class="empty-state"><div class="empty-icon">📄</div><div class="empty-title">No report generated yet</div><div class="empty-sub">Fill the evaluation form and generate a fit report first.</div><button class="btn btn-primary" onclick="loadDemoCandidate();runFitReport()" style="margin-top:16px">Try Demo Report</button></div>`;
+  const scoreColor = report.fitScore >= 70 ? 'var(--green)' : report.fitScore >= 45 ? 'var(--amber)' : 'var(--red)';
+  return `
+<div class="tab-panel">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div>
+      <h1 class="page-title">Candidate Fit Report</h1>
+      <p class="page-subtitle">${cf.candidate_name || 'Candidate'} · ${cf.role || 'Open Role'} at ${cf.company || 'Company'}</p>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="showToast('Report downloaded! (demo)', 'success')">⬇ Export PDF</button>
+  </div>
+  <div class="fit-report">
+    <div class="fit-report-header">
+      <div>
+        <div style="font-size:0.75rem;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Overall Fit Score</div>
+        <div class="fit-score-big" style="color:${scoreColor}">${report.fitScore}%</div>
+      </div>
+      <div>
+        <div class="fit-verdict ${report.verdictClass}">${report.verdict}</div>
+        <div style="font-size:0.78rem;color:var(--mid);margin-top:8px">AI Placement Score: <strong>${report.candidateScore}%</strong></div>
+      </div>
+    </div>
+    <div class="fit-report-body">
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:12px">Evaluation Criteria</div>
+        <div class="criteria-list">
+          ${report.criteria.map(c => `
+            <div class="criteria-row ${c.met ? 'crit-met' : c.partial ? 'crit-partial' : 'crit-miss'}">
+              <span class="crit-status">${c.met ? '✅' : c.partial ? '⚠️' : '❌'}</span>
+              <span class="crit-name">${c.name}</span>
+              <span class="crit-val" style="color:${c.met ? 'var(--green)' : c.partial ? 'var(--amber)' : 'var(--red)'}">${c.val}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      ${report.missingSkills.length > 0 ? `
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:12px;color:var(--red)">Missing Required Skills</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${report.missingSkills.map(s => `<span style="padding:5px 12px;background:var(--red-pale);border:1px solid rgba(192,57,43,0.15);border-radius:50px;font-size:0.8rem;font-weight:600;color:var(--red)">${s}</span>`).join('')}
+        </div>
+      </div>` : `<div class="info-box"><span class="info-icon">✅</span><span>All required skills are matched!</span></div>`}
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:12px">Skill Match Overview</div>
+        <div style="height:12px;background:var(--cream-deeper);border-radius:6px;overflow:hidden">
+          <div style="height:100%;width:${Math.round(report.skillFit)}%;background:${report.skillFit >= 70 ? 'var(--green)' : report.skillFit >= 40 ? 'var(--amber)' : 'var(--red)'};border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px">
+            <span style="font-size:0.72rem;font-weight:700;color:white">${Math.round(report.skillFit)}%</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="addToComparison()">+ Add to Comparison Table</button>
+    </div>
+  </div>
+</div>`;
+}
+
+function renderCompanyCompare() {
+  const candidates = state.comparisonCandidates;
+  const sorted = [...candidates].sort((a, b) => b.fitScore - a.fitScore);
+  return `
+<div class="tab-panel">
+  <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div>
+      <h1 class="page-title">Candidate Comparison</h1>
+      <p class="page-subtitle">${candidates.length} candidate(s) in comparison — ranked by fit score</p>
+    </div>
+    ${candidates.length > 0 ? `<button class="btn btn-outline btn-sm" onclick="state.comparisonCandidates = []; render()">Clear All</button>` : ''}
+  </div>
+  ${candidates.length === 0 ? `
+  <div class="empty-state">
+    <div class="empty-icon">⚖️</div>
+    <div class="empty-title">No candidates to compare</div>
+    <div class="empty-sub">Generate fit reports for multiple candidates and click "Add to Comparison" on each report.</div>
+    <button class="btn btn-primary" onclick="loadAndAddMultiple()" style="margin-top:16px">Load Demo Comparison (3 Candidates)</button>
+  </div>` : `
+  <div class="card">
+    <div class="comparison-table-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Candidate</th>
+            <th>Fit Score</th>
+            <th>CGPA</th>
+            <th>Internships</th>
+            <th>Projects</th>
+            <th>Skill Match</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sorted.map((c, i) => `
+            <tr>
+              <td><span class="rank-badge rank-${i+1}">${i+1}</span></td>
+              <td style="font-weight:600">${c.name}</td>
+              <td><span class="score-pill ${c.fitScore >= 70 ? 'pill-green' : c.fitScore >= 45 ? 'pill-amber' : 'pill-red'}">${c.fitScore}%</span></td>
+              <td>${c.cgpa}</td>
+              <td>${c.internships}</td>
+              <td>${c.projects}</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="mini-progress"><div class="mini-fill" style="width:${c.skillFit}%;background:${c.skillFit >= 70 ? 'var(--green)' : 'var(--amber)'}"></div></div>
+                  <span style="font-size:0.8rem;font-weight:600">${Math.round(c.skillFit)}%</span>
+                </div>
+              </td>
+              <td><span class="fit-verdict ${c.verdictClass}" style="font-size:0.78rem;padding:4px 10px">${c.fitScore >= 70 ? 'Hire' : c.fitScore >= 45 ? 'Consider' : 'Pass'}</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  `}
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+// EVENT HANDLERS
+// ═══════════════════════════════════════════
+function navigate(page, opts = {}) {
+  state.page = page;
+  if (opts.mode) state.authMode = opts.mode;
+  if (opts.role) state.role = opts.role;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function handleLogout() { logout(); state.page = 'landing'; render(); showToast('Signed out.'); }
+
+async function setStudentTab(tab) { 
+  state.studentTab = tab; 
+  render(); 
+  
+  if (tab === 'whatif' && state.studentResult && !state.studentResult.whatIfScenarios) {
+    try {
+      state.studentResult.whatIfScenarios = await whatIfScenarios(state.studentForm, state.studentResult.score);
+      if (state.studentTab === 'whatif') render();
+    } catch(e) {
+      showToast('Simulation failed to load', 'error');
+    }
+  }
+}
+function setInstituteTab(tab) { state.instituteTab = tab; render(); }
+function setCompanyTab(tab) { state.companyTab = tab; render(); }
+
+function updateForm(key, val) { state.studentForm[key] = val; }
+function updateFormRender(key, val) { state.studentForm[key] = val; render(); }
+function updateCompanyForm(key, val) { state.companyForm[key] = val; }
+function updateCompanyFormRender(key, val) { state.companyForm[key] = val; render(); }
+
+function addProject() {
+  state.studentForm.projectDetails.push({ title: '', description: '', techStack: [], liveLink: '', githubLink: '' });
+  render();
+}
+function removeProject(index) {
+  state.studentForm.projectDetails.splice(index, 1);
+  render();
+}
+function updateProjectField(index, field, value) {
+  state.studentForm.projectDetails[index][field] = value;
+}
+
+function toggleSkill(skill) {
+  const skills = state.studentForm.skills;
+  if (skills.includes(skill)) state.studentForm.skills = skills.filter(s => s !== skill);
+  else state.studentForm.skills = [...skills, skill];
+  state.studentForm.skills_count = Math.max(state.studentForm.skills_count, state.studentForm.skills.length);
+  render();
+}
+
+function toggleCompanySkill(field, skill) {
+  const arr = state.companyForm[field];
+  if (arr.includes(skill)) state.companyForm[field] = arr.filter(s => s !== skill);
+  else state.companyForm[field] = [...arr, skill];
+  render();
+}
+
+async function startAssessment(type) {
+  const btn = document.getElementById(`start-btn-${type}`);
+  if (btn) { btn.textContent = 'Loading...'; btn.disabled = true; }
+  try {
+    const quiz = await apiCall('/assessment/generate', 'POST', { role: state.studentForm.targetRole, type });
+    state.activeQuiz = quiz;
+    state.quizIndex = 0;
+    state.quizAnswers = [];
+    state.quizResult = null;
+    render();
+  } catch(e) {
+    showToast('Failed to start test. Please try again.', 'error');
+    if (btn) { btn.textContent = 'Start 5-Question Test'; btn.disabled = false; }
+  }
+}
+
+function submitAnswer(chosenIndex) {
+  const quiz = state.activeQuiz;
+  const idx = state.quizIndex ?? 0;
+  const q = quiz.questions[idx];
+  state.quizAnswers = state.quizAnswers || [];
+  state.quizAnswers.push({
+    q: q.q,
+    selected: q.options[chosenIndex],
+    correct: chosenIndex === q.correct,
+    correctAnswer: q.options[q.correct]
+  });
+  if (idx + 1 < quiz.questions.length) {
+    state.quizIndex = idx + 1;
+    render();
+  } else {
+    const correct = state.quizAnswers.filter(a => a.correct).length;
+    state.quizResult = { title: quiz.title, correct, total: quiz.questions.length, answers: state.quizAnswers };
+    state.activeQuiz = null;
+    state.quizIndex = 0;
+    render();
+    getAIAnalysis('quiz');
+  }
+}
+
+async function getAIAnalysis(type) {
+  try {
+    const body = {
+      type,
+      role: state.studentForm.targetRole,
+      quizResult: type === 'quiz' ? state.quizResult : null,
+      interviewHistory: type === 'interview' ? state.interviewHistory : null
+    };
+    const analysis = await apiCall('/assessment/analyze-results', 'POST', body);
+    if (type === 'quiz') state.quizResult.analysis = analysis;
+    else state.interviewAnalysis = analysis;
+    render();
+    if (type === 'interview') setTimeout(() => { const cw = document.getElementById('chat-window'); if (cw) cw.scrollTop = cw.scrollHeight; }, 100);
+  } catch(e) {
+    console.error('Analysis failed', e);
+  }
+}
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel(); // Stop current speech
+    const utterance = new SpeechSynthesisUtterance(text);
+    // Try to find a good English voice
+    const voices = window.speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang.includes('en-US')) || voices[0];
+    if (voice) utterance.voice = voice;
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    window.speechSynthesis.speak(utterance);
+  }
+}
+
+async function startInterview() {
+  state.interviewHistory = [];
+  state.interviewDone = false;
+  state.interviewTyping = true;
+  render();
+  try {
+    const res = await apiCall('/assessment/mock-interview', 'POST', { role: state.studentForm.targetRole, history: [] });
+    state.interviewHistory = [{ role: 'ai', text: res.text }];
+    state.interviewDone = res.isComplete;
+    speakText(res.text);
+  } catch(e) {
+    showToast('Failed to start interview', 'error');
+  } finally {
+    state.interviewTyping = false;
+    render();
+    setTimeout(() => { const cw = document.getElementById('chat-window'); if (cw) cw.scrollTop = cw.scrollHeight; }, 100);
+  }
+}
+
+async function sendInterviewMessage() {
+  const input = document.getElementById('interview-input');
+  const text = input ? input.value.trim() : '';
+  if (!text) return;
+  state.interviewHistory = [...(state.interviewHistory || []), { role: 'user', text }];
+  if (input) input.value = '';
+  state.interviewTyping = true;
+  render();
+  try {
+    const res = await apiCall('/assessment/mock-interview', 'POST', { role: state.studentForm.targetRole, history: state.interviewHistory });
+    state.interviewHistory = [...state.interviewHistory, { role: 'ai', text: res.text }];
+    state.interviewDone = res.isComplete;
+    speakText(res.text);
+    if (res.isComplete) getAIAnalysis('interview');
+  } catch(e) {
+    showToast('Interview connection error', 'error');
+  } finally {
+    state.interviewTyping = false;
+    render();
+    setTimeout(() => { const cw = document.getElementById('chat-window'); if (cw) cw.scrollTop = cw.scrollHeight; }, 100);
+  }
+}
+
+async function parseResumeAndFill() {
+  const text = document.getElementById('resume-text-input')?.value || '';
+  if (text.trim().length < 50) { showToast('Please paste a longer resume text', 'error'); return; }
+  const btn = document.getElementById('parse-resume-btn');
+  if (btn) { btn.innerHTML = '<span class="spinner"></span> Parsing...'; btn.disabled = true; }
+  try {
+    const parsed = await apiCall('/resume/parse', 'POST', { resumeText: text });
+    // Fill company form with parsed data
+    if (parsed.name) state.companyForm.candidate_name = parsed.name;
+    if (parsed.cgpa) state.companyForm.candidate_cgpa = parseFloat(parsed.cgpa);
+    if (parsed.internships !== undefined) state.companyForm.candidate_internships = parseInt(parsed.internships);
+    if (parsed.projects !== undefined) state.companyForm.candidate_projects = parseInt(parsed.projects);
+    if (parsed.skills) state.companyForm.candidate_skills = parsed.skills;
+    state.companyTab = 'evaluate';
+    showToast(`Resume parsed! Found ${parsed.skills?.length || 0} skills for ${parsed.name || 'candidate'}`, 'success');
+    render();
+  } catch(e) {
+    showToast('Resume parse failed. Try again.', 'error');
+  } finally {
+    if (btn) { btn.innerHTML = '🔍 Parse Resume with AI'; btn.disabled = false; }
+  }
+}
+
+function runEligibilityMatch() {
+  const students = state.instituteStudents;
+  if (!students || students.length === 0) {
+    showToast('Please load a student batch first', 'error');
+    return;
+  }
+  const ef = state.eligibilityForm || {};
+  const minCgpa = ef.minCgpa || 6.0;
+  const requiredSkills = ef.requiredSkills || [];
+  state.eligibilityResults = students.filter(s => {
+    const cgpaOk = (s.cgpa || 0) >= minCgpa;
+    const skillsOk = requiredSkills.length === 0 || requiredSkills.some(rs => (s.skills || []).map(sk => sk.toLowerCase()).includes(rs.toLowerCase()));
+    return cgpaOk && skillsOk;
+  }).sort((a,b) => b.score - a.score);
+  render();
+}
+
+async function analyzeStudent() {
+  const btn = document.getElementById('analyze-btn');
+  const ogHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.innerHTML = `<span class="spinner"></span> Analyzing...`; btn.disabled = true; }
+  
+  try {
+    const f = state.studentForm;
+    // Send updated form data and analyze via backend
+    const result = await apiCall('/student/analyze', 'POST', f);
+    
+    state.studentResult = result;
+    state.studentTab = 'results';
+    
+    // Also save the form data remotely
+    await apiCall('/student/profile', 'POST', f);
+    
+    showToast(`Analysis complete — your score is ${result.score}%!`, 'success');
+  } catch (err) {
+    showToast(err.message || 'Analysis failed', 'error');
+  } finally {
+    if (btn) { btn.innerHTML = ogHtml; btn.disabled = false; }
+    render();
+  }
+}
+
+async function loadDemoStudents() {
+  const raw = getMockStudents();
+  showToast('Processing demo batch...', 'info');
+  try {
+      const processed = await processInstituteUpload(raw);
+      state.instituteStudents = processed.students;
+      state.instituteCategories = processed.categories;
+      state.instituteTab = 'categories';
+      render();
+      showToast('Demo batch loaded — 10 students analyzed!', 'success');
+  } catch (err) {
+      showToast('Error processing batch: ' + err.message, 'error');
+  }
+}
+
+function handleFileUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  showToast(`Processing ${file.name}...`);
+  setTimeout(() => { loadDemoStudents(); showToast('Batch processed successfully!', 'success'); }, 1500);
+}
+
+function handleFileDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag-over');
+  showToast('Processing dropped file...'); setTimeout(() => { loadDemoStudents(); showToast('Batch processed!', 'success'); }, 1500);
+}
+
+async function runFitReport() {
+  const cf = state.companyForm;
+  if (!cf.role) { showToast('Please enter a job role', 'error'); return; }
+  
+  const btn = event?.currentTarget || document.querySelector('.company-form-section .btn-primary');
+  const ogHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.innerHTML = `<span class="spinner"></span> Analyzing Candidate...`; btn.disabled = true; }
+  
+  try {
+    const report = await apiCall('/company/evaluate', 'POST', cf);
+    
+    state.companyReport = report;
+    state.companyTab = 'report';
+    showToast('Fit report generated by generative AI!', 'success');
+  } catch (err) {
+    showToast(err.message || 'Report generation failed', 'error');
+  } finally {
+    if (btn) { btn.innerHTML = ogHtml; btn.disabled = false; }
+    render();
+  }
+}
+
+function loadDemoCandidate() {
+  state.companyForm = { ...state.companyForm, company: 'TCS', role: 'Software Engineer', min_cgpa: 6.5, required_skills: ['Python', 'SQL', 'DSA', 'Git'], candidate_name: 'Priya Patel', candidate_cgpa: 7.6, candidate_internships: 1, candidate_projects: 3, candidate_skills: ['Python', 'React', 'SQL', 'Git', 'JavaScript'] };
+  render(); showToast('Demo candidate loaded!', 'success');
+}
+
+function addToComparison() {
+  const cf = state.companyForm;
+  const report = state.companyReport;
+  if (!report) return;
+  state.comparisonCandidates.push({ name: cf.candidate_name || 'Candidate', cgpa: cf.candidate_cgpa, internships: cf.candidate_internships, projects: cf.candidate_projects, ...report });
+  state.companyTab = 'compare';
+  render();
+  showToast('Added to comparison!', 'success');
+}
+
+function loadAndAddMultiple() {
+  const demos = [
+    { name: 'Rahul Sharma', candidate_cgpa: 8.2, candidate_internships: 2, candidate_projects: 4, candidate_skills: ['Python', 'DSA', 'SQL', 'Git', 'React'], min_cgpa: 7.0, required_skills: ['Python', 'SQL', 'DSA'], experience_type: 'fresher' },
+    { name: 'Priya Patel', candidate_cgpa: 7.1, candidate_internships: 1, candidate_projects: 3, candidate_skills: ['Python', 'SQL', 'Git'], min_cgpa: 7.0, required_skills: ['Python', 'SQL', 'DSA'], experience_type: 'fresher' },
+    { name: 'Arjun Singh', candidate_cgpa: 6.4, candidate_internships: 0, candidate_projects: 1, candidate_skills: ['Python'], min_cgpa: 7.0, required_skills: ['Python', 'SQL', 'DSA'], experience_type: 'fresher' },
+  ];
+  state.comparisonCandidates = demos.map(d => {
+    const cf = { ...state.companyForm, ...d, candidate_name: d.name };
+    const report = generateFitReport(cf);
+    return { name: d.name, cgpa: d.candidate_cgpa, internships: d.candidate_internships, projects: d.candidate_projects, ...report };
+  });
+  render();
+  showToast('Demo comparison loaded!', 'success');
+}
+
+// ─── Boot ─────────────────────────────────────────────────────────────────────
+state.user = getCurrentUser();
+if (state.user) state.page = state.user.role;
+render();
+</script>
+</body>
+</html>

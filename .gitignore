@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.log
+test-output.txt
+error.txt
+groq_models.txt
+server-logs.txt
+powershell_script.ps1
+.gemini/
+.agent/
+.agents/
+_agent/
+_agents/
+brain/
+tmp/
